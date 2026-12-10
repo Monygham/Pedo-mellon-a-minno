@@ -1102,7 +1102,7 @@ In this section we formalize in $\mathrm{PRA}$ our presentation of first-order l
 
 \begin{definition}
 	We define \textit{logical constants}.
-	$$\perp \meq 3,\ra \meq 5,\wedge \meq 7,\vee \meq 9, \forall \meq 11, \exists \meq 13, = \meq 15$$
+	$$\perp \equiv 3,\ra \equiv 5,\wedge \equiv 7,\vee \equiv 9, \forall \equiv 11, \exists \equiv 13, = \equiv 15$$
 \end{definition}
 
 \begin{definition}
@@ -1475,7 +1475,7 @@ Next we extend G{\"o}del coding to terms and formulas of $\mathrm{PRA}$.
 		\item We set $\godel{F(T_{\rm{1}}...T_{\rm{k}})} \equiv \godel{F}\godel{T_{\rm{1}}}...\godel{T_{\rm{k}}}$ for every primitive recursive function $F$ of arity $\rm{k}$ and terms $T_{\rm{1}},...,T_{\rm{k}}$ of $\mathrm{PRA}$.
 		\item We set
 		      $$\begin{aligned}[t]
-				       & \godel{T_{\rm{1}} \meq T_{\rm{2}}} \equiv \godel{T_{\rm{1}}}=\godel{T_{\rm{2}}},                                                                                                                   \\
+				       & \godel{T_{\rm{1}} \meq T_{\rm{2}}} \equiv \godel{T_{\rm{1}}}=\godel{T_{\rm{2}}},                                                                                                                     \\
 				       & \godel{\Phi(\vec{n})\mra \Psi(\vec{n})} \equiv \godel{\Phi(\vec{n})}\ra \godel{\Psi(\vec{n})},\,\godel{\Phi(\vec{n}) \mand \Psi(\vec{n})} \equiv \godel{\Phi(\vec{n})} \wedge \godel{\Psi(\vec{n})}, \\
 				       & \godel{\Phi(\vec{n}) \mor \Psi(\vec{n})} \equiv \godel{\Phi(\vec{n})} \vee \godel{\Psi(\vec{n})},\,\godel{\mneg \Phi(\vec{n})} \equiv \godel{\Phi(\vec{n})} \ra \perp                                \\
 				       & \godel{\mforall_n\,\Phi(\vec{n})} \equiv \forall_{\godel{n}}\,\godel{\Phi(\vec{n})},\,\godel{\mexists_n\,\Phi(\vec{n})} \equiv \exists_{\godel{n}}\,\godel{\Phi(\vec{n})}                            \\
@@ -1489,10 +1489,15 @@ Next we extend G{\"o}del coding to terms and formulas of $\mathrm{PRA}$.
 	$$\godel{e} \meq \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0)$$
 	Moreover, the following assertions hold.
 	\begin{enumerate}[label=\emph{\textbf{(\arabic*)}}, leftmargin=3.0em]
-		\item If $e$ is a G{\"o}del code of a variable of $\mathrm{PRA}$, then $\mathrm{PRA}\vdash \mathrm{Var}(e)$.
-		\item If $e$ is a G{\"o}del code of a term of $\mathrm{PRA}$, then $\mathrm{PRA}\vdash \mathrm{Term}(e)$.
-		\item If $e$ is a G{\"o}del code of a formula of $\mathrm{PRA}$, then $\mathrm{PRA}\vdash \mathrm{Form}(e)$.
-		\item If $e$ is a G{\"o}del code of a logical axiom of $\mathrm{PRA}$, then $\mathrm{PRA}\vdash \mathrm{Axiom}(e)$.
+		\item If $e$ is a variable, then $\mathrm{PRA}\vdash \mathrm{Var}(\godel{e})$.
+		\item If $e$ is a primitive recursive function, then $\mathrm{PRA}\vdash \mathrm{PrimFun}(\godel{e})$.
+		\item If $e$ is a term, then $\mathrm{PRA}\vdash \mathrm{Term}(\godel{e})$.
+		\item If $e$ is an equality formula, then $\mathrm{PRA}\vdash \mathrm{Eq}(\godel{e})$.
+		\item If $e$ is a formula, then $\mathrm{PRA}\vdash \mathrm{Form}(\godel{e})$.
+		\item If $e$ is a proposition axiom, then $\mathrm{PRA}\vdash \mathrm{PAxiom}(\godel{e})$.
+		\item If $e$ is a quantifier axiom, then $\mathrm{PRA}\vdash \mathrm{QAxiom}(\godel{e})$.
+		\item If $e$ is an equality axiom, then $\mathrm{PRA}\vdash \mathrm{EqAxiom}(\godel{e})$.
+		\item If $e$ is a logical axiom, then $\mathrm{PRA}\vdash \mathrm{Axiom}(\godel{e})$.
 	\end{enumerate}
 \end{fact}
 \begin{proof}
@@ -1509,10 +1514,10 @@ Next we extend G{\"o}del coding to terms and formulas of $\mathrm{PRA}$.
 \begin{proof}
 	Suppose that
 	$$D_{\rm{1}},...,D_{\rm{m}}$$
-  is a proof in $\Gamma$ of $\Phi(\vec{n})$. Then according to \cite{Systems_of_first_order_logic} for each $\rm{1} \mleq \rm{i} \meq \rm{m}$ there are three options.
+	is a proof in $\Gamma$ of $\Phi(\vec{n})$. Then according to \cite{Systems_of_first_order_logic} for each $\rm{1} \mleq \rm{i} \meq \rm{m}$ there are three options.
 	\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=3.0em]
 		\item $D_{\rm{i}}$ is in $\Gamma$. Then $\Gamma \vdash \gamma(\godel{D_{\rm{i}}})$ by assumption.
-    \item $D_{\rm{i}}$ is a logical axiom. Then $\mathrm{PRA} \vdash \mathrm{Axiom}(\godel{D_{\rm{i}}})$ according to Fact \ref{fact:each_godel_code_is_meta_numeral_and_syntax_is_preserved}.
+		\item $D_{\rm{i}}$ is a logical axiom. Then $\mathrm{PRA} \vdash \mathrm{Axiom}(\godel{D_{\rm{i}}})$ according to Fact \ref{fact:each_godel_code_is_meta_numeral_and_syntax_is_preserved}.
 		\item There exists $\rm{j},\rm{k} \mle \rm{i}$ such that $D_{\rm{k}} \equiv D_{\rm{j}}\mra D_{\rm{i}}$. Then
 		      $$\godel{D_{\rm{k}}} \equiv \godel{D_{\rm{j}}} \ra \godel{D_{\rm{i}}}$$
 		      and hence $\mathrm{PRA} \vdash \mathrm{MP}(\godel{D_{\rm{j}}},\godel{D_{\rm{k}}},\godel{D_{\rm{i}}})$.
@@ -1683,13 +1688,13 @@ In this section we prove important result concerning primitive recursive paramet
 \begin{proof}
 	Suppose that $\Phi(\vec{n})$ is provable in $\Gamma$. According to \cite{Systems_of_first_order_logic} a proof of $\Phi(\vec{n})$ is a finite meta-sequence
 	$$D_{\rm{1}},...,D_{\rm{m}}$$
-  of formulas. Let $d \equiv \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}}$. Then Proposition \ref{proposition:Godel_coding_preserves_proofs} shows that $\Gamma \vdash \mathrm{Prf}_{\gamma}\left(d,\godel{\Phi(\vec{n})}\right)$. Hence also $\Gamma \vdash \mathrm{Pr}_{\gamma}\left(\godel{\Phi(\vec{n})}\right)$. This proves \textbf{(1)}.
+	of formulas. Let $d \equiv \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}}$. Then Proposition \ref{proposition:Godel_coding_preserves_proofs} shows that $\Gamma \vdash \mathrm{Prf}_{\gamma}\left(d,\godel{\Phi(\vec{n})}\right)$. Hence also $\Gamma \vdash \mathrm{Pr}_{\gamma}\left(\godel{\Phi(\vec{n})}\right)$. This proves \textbf{(1)}.
 
 	Let $\phi,\psi$ be formulas of $\bd{PRA}$. We have
 	$$\mathrm{PRA} \vdash \big(\mathrm{Prf}_{\gamma}(p,\phi) \mand \mathrm{Prf}_{\gamma}(q,\phi \ra \psi)\big) \mra \mathrm{Prf}_{\gamma}\left(p\frown q \triangleleft \psi, \psi\right)$$
-	Thus 
-  $$\mathrm{PRA} \vdash \big(\mathrm{Pr}_{\gamma}\left(\phi\right) \mand \mathrm{Pr}_{\gamma}\left(\phi \ra \psi\right)\big)\mra \mathrm{Pr}_{\gamma}\left(\psi\right)$$
-  Since $\Gamma$ is an extension of $\mathrm{PRA}$, we derive that
+	Thus
+	$$\mathrm{PRA} \vdash \big(\mathrm{Pr}_{\gamma}\left(\phi\right) \mand \mathrm{Pr}_{\gamma}\left(\phi \ra \psi\right)\big)\mra \mathrm{Pr}_{\gamma}\left(\psi\right)$$
+	Since $\Gamma$ is an extension of $\mathrm{PRA}$, we derive that
 	$$\Gamma \vdash \big(\mathrm{Pr}_{\gamma}\left(\phi\right) \mand \mathrm{Pr}_{\gamma}\left(\phi \ra \psi\right)\big)\mra \mathrm{Pr}_{\gamma}\left(\psi\right)$$
 	Next we apply this fact to $\phi \meq \godel{\Phi(\vec{n})},\psi \meq \godel{\Psi(\vec{n})}$ and use that
 	$$\godel{\Phi(\vec{n}) \mra \Psi(\vec{n})} \equiv \godel{\Phi(\vec{n})} \ra \godel{\Psi(\vec{n})}$$
@@ -1882,15 +1887,15 @@ G{\"o}del sentences exist according to Theorem \ref{theorem:fixed_point_lemma}.
 \end{definition}
 
 \begin{theorem}[\theoremlabels{\textbf{Metatheory}}{G{\"o}del sentence implies consistency sentence}]\label{theorem:Godel_sentence_implies_consistency}
-		Let $\Gamma$ be a collection of formulas of the language of $\mathrm{PRA}$ and let $\gamma$ be a predicate of formulas. Assume that the following assertions hold.
+	Let $\Gamma$ be a collection of formulas of the language of $\mathrm{PRA}$ and let $\gamma$ be a predicate of formulas. Assume that the following assertions hold.
 	\begin{enumerate}[label=\emph{\textbf{(\arabic*)}}, leftmargin=3.0em]
 		\item $\Gamma$ is an extension of $\mathrm{PRA}$.
 		\item $\Gamma \vdash \gamma\left(\godel{\Phi(\vec{n})}\right)$ for every formula $\Phi(\vec{n})$ in $\Gamma$.
 	\end{enumerate}
-  Then $\Gamma \vdash G_{\gamma} \mra \mathrm{Con}_{\gamma}$.
+	Then $\Gamma \vdash G_{\gamma} \mra \mathrm{Con}_{\gamma}$.
 \end{theorem}
 \begin{proof}
-  
+
 \end{proof}
 
 \begin{theorem}[\theoremlabels{\textbf{Metatheory}}{Formalized unprovability of G{\"o}del sentence}]\label{theorem:formalized_unprovability_of_Godel_sentence}
@@ -1942,6 +1947,59 @@ G{\"o}del sentences exist according to Theorem \ref{theorem:fixed_point_lemma}.
 \noindent
 This section is devoted to important meta-theoretic results that justify formalization of the language of $\mathrm{PRA}$ in Section \ref{section:arithmetization_of_the_language_PRA} using G{\"o}del codes in Section \ref{section:Godel_coding_for_PRA}.
 
+\begin{fact}[\textbf{Metatheory}]\label{fact:meta_excluded_middle_for_equality_with_Godel_number}
+	Let $\Gamma$ be an extension of $\mathrm{PRA}$. Let $\rm{n}$ be a meta-level number and let $e$ be an expression of the language of $\mathrm{PRA}$. Then either
+	$$\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0) \meq \godel{e}$$
+	or
+	$$\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0) \mneq \godel{e}$$
+\end{fact}
+\begin{proof}
+	It suffices to prove the result for $\mathrm{PRA}$. Suppose that $\rm{m}$ is a meta-level number. Since $\bd{S}$ is injective by Corollary \ref{corollary:nonzero_is_successor}, we derive that either
+	$$\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0) \meq \underbrace{\bd{S}...\bd{S}}_{\rm{m}}(0)$$
+	or
+	$$\mathrm{PRA}\vdash \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0) \mneq \underbrace{\bd{S}...\bd{S}}_{\rm{m}}(0)$$
+	Hence the result follows by Fact \ref{fact:each_godel_code_is_meta_numeral_and_syntax_is_preserved}.
+\end{proof}
+
+\begin{center}
+	\renewcommand{\arraystretch}{1.5}
+	\setlength{\arrayrulewidth}{1.2pt}
+	\scalebox{1.0}{\begin{tabular}{| l | l |}
+			\hline
+			Metatheoretic syntactic predicate                                                                                                                                                      & Its translation as a formula of $\mathrm{PRA}$ \\ \hline
+			\rule{0.25cm}{0.15mm} is a variable                                                                                                                                                    & $\mathrm{Var}(x)$                              \\ \hline
+			\rule{0.25cm}{0.15mm} is a primitive recursive function                                                                                                                                & $\mathrm{PrimFun}(f)$                          \\ \hline
+			\rule{0.25cm}{0.15mm} is a term                                                                                                                                                        & $\mathrm{Term}(t)$                             \\ \hline
+			\rule{0.25cm}{0.15mm} is an equational formula                                                                                                                                         & $\mathrm{Eq}(\phi)$                            \\ \hline
+			\rule{0.25cm}{0.15mm} is a formula                                                                                                                                                     & $\mathrm{Form}(\phi)$                          \\ \hline
+			\rule{0.25cm}{0.15mm} is a proposition axiom                                                                                                                                           & $\mathrm{PAxiom}(\phi)$                        \\ \hline
+			\rule{0.25cm}{0.15mm} is a quantifier axiom                                                                                                                                            & $\mathrm{QAxiom}(\phi)$                        \\ \hline
+			\rule{0.25cm}{0.15mm} is an equality axiom                                                                                                                                             & $\mathrm{EqAxiom}(\phi)$                       \\ \hline
+			\rule{0.25cm}{0.15mm} is a logical axiom                                                                                                                                               & $\mathrm{Axiom}(\phi)$                         \\ \hline
+			$\underset{\scriptsize 3}{\rule{0.25cm}{0.15mm}}$ follows by modus ponens from $\underset{\scriptsize 1}{\rule{0.25cm}{0.15mm}}$ and $\underset{\scriptsize 2}{\rule{0.25cm}{0.15mm}}$ & $\mathrm{MP}(\phi,\psi,\rho)$                  \\ \hline
+			$\underset{\scriptsize 1}{\rule{0.25cm}{0.15mm}}$ is a proof of $\underset{\scriptsize 2}{\rule{0.25cm}{0.15mm}}$ in $\Gamma$                                                          & $\mathrm{Prf}_{\gamma}(p,\psi)$                \\ \hline
+		\end{tabular}}
+	\captionof*{table}{Metatheoretic syntactic predicates and their translations into formulas of PRA.}
+	\label{table:translation_from_metatheory_to_formulas_of_PRA}
+\end{center}
+
+\begin{definition}
+	Let $\Gamma$ be an extension of $\mathrm{PRA}$. Fix a row of Table \ref{table:translation_from_metatheory_to_formulas_of_PRA} with a meta-predicate $\bd{\Phi}$ with $\rm{k}$-blanks and a formula $\Phi(\vec{n})$ of $\mathrm{PRA}$. Suppose that the following assertions hold.
+	\begin{enumerate}[label=\textbf{(\arabic*)}, leftmargin=3.0em]
+		\item For every meta-level numbers $\rm{n_1},...,\rm{n_k}$ if there exist expressions $e_{\rm{1}},...,e_{\rm{k}}$ of the language $\mathrm{PRA}$ such that $\bd{\Phi}$ holds for $e_{\rm{1}},...e_{\rm{k}}$ and
+		      $$\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{n_i}}(0) \meq \godel{e_{\rm{i}}}$$
+		      for every $\rm{1} \mleq \rm{i} \mleq \rm{k}$, then
+		      $$\Gamma \vdash \Phi(\underbrace{\bd{S}...\bd{S}}_{\rm{n_1}}(0),...,\underbrace{\bd{S}...\bd{S}}_{\rm{n_k}}(0))$$
+		\item For every meta-level numbers $\rm{n_1},...,\rm{n_k}$ if for all expressions $e_{\rm{1}},...,e_{\rm{k}}$ of the language $\mathrm{PRA}$ such that $\bd{\Phi}$ holds for $e_{\rm{1}},...e_{\rm{k}}$ we have
+		      $$\Gamma \vdash  \underbrace{\bd{S}...\bd{S}}_{\rm{n_i}}(0) \mneq \godel{e_{\rm{i}}}$$
+		      for some $\rm{1} \mleq \rm{i} \mleq \rm{k}$, then
+		      $$\Gamma \vdash \mneg \Phi(\underbrace{\bd{S}...\bd{S}}_{\rm{n_1}}(0),...,\underbrace{\bd{S}...\bd{S}}_{\rm{n_k}}(0))$$
+	\end{enumerate}
+	Then $\Phi(\vec{n})$ \textit{represents} $\bd{\Phi}$ in $\Gamma$.
+\end{definition}
+\noindent
+In order to prove representability we need the following two meta-theoretic results.
+
 \begin{proposition}[\textbf{Metatheory}]\label{proposition:meta_level_computation_of_primitive_recursive_functions}
 	Let $F$ be a $\rm{k}$-ary primitive recursive function. Then for all meta-level numbers $\rm{n_1},...,\rm{n_k}$ there exists a meta-level number $\rm{m}$ such that
 	$$\mathrm{PRA} \vdash F\left(\underbrace{\bd{S}...\bd{S}}_{\rm{n_1}}(0),...,\underbrace{\bd{S}...\bd{S}}_{\rm{n_k}}(0)\right) \meq \underbrace{\bd{S}...\bd{S}}_{\rm{m}}(0)$$
@@ -1958,43 +2016,41 @@ This section is devoted to important meta-theoretic results that justify formali
 	The proof goes by meta-level induction on $\rm{n}$. The details are left for the reader.
 \end{proof}
 
-\begin{fact}[\textbf{Metatheory}]\label{fact:meta_excluded_middle_for_equality_with_Godel_number}
-	Let $\rm{n}$ be a meta-level number and let $e$ be an expression of the language of $\mathrm{PRA}$. Then either
-	$$\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0) \meq \godel{e}$$
-	or
-	$$\mathrm{PRA}\vdash \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0) \mneq \godel{e}$$
-\end{fact}
-\begin{proof}
-	Suppose that $\rm{m}$ is a meta-level number. Since $\bd{S}$ is injective by Corollary \ref{corollary:nonzero_is_successor}, we derive that either
-	$$\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0) \meq \underbrace{\bd{S}...\bd{S}}_{\rm{m}}(0)$$
-	or
-	$$\mathrm{PRA}\vdash \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0) \mneq \underbrace{\bd{S}...\bd{S}}_{\rm{m}}(0)$$
-	Hence the result follows by Fact \ref{fact:each_godel_code_is_meta_numeral_and_syntax_is_preserved}.
-\end{proof}
+\begin{theorem}[\textbf{Metatheory}]\label{theorem:representability_of_basic_syntactic_predicates}
+	Let $\Gamma$ be an extension of $\mathrm{PRA}$. Then predicates
+	\begin{itemize}
+		\item[] \rule{0.25cm}{0.15mm} is a variable
+		\item[] \rule{0.25cm}{0.15mm} is a primitive recursive function
+		\item[] \rule{0.25cm}{0.15mm} is a term
+		\item[] \rule{0.25cm}{0.15mm} is an equational formula
+		\item[] \rule{0.25cm}{0.15mm} is a formula
+		\item[] \rule{0.25cm}{0.15mm} is a proposition axiom
+		\item[] \rule{0.25cm}{0.15mm} is a quantifier axiom
+		\item[] \rule{0.25cm}{0.15mm} is an equality axiom
+		\item[] \rule{0.25cm}{0.15mm} is a logical axiom
+	\end{itemize}
+	are representable in $\Gamma$ by their translations in Table \ref{table:translation_from_metatheory_to_formulas_of_PRA}.
+\end{theorem}
+\noindent
+We first prove the following result.
 
-\begin{definition}
-	Let $\rm{n}$ be a meta-level number and let $e$ be an expression of the language of $\mathrm{PRA}$. If
-	$$\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0) \meq \godel{e}$$
-	then $\underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0)$ is provably a G{\"o}del number of $e$ in $\mathrm{PRA}$.
-\end{definition}
-
-\begin{proposition}[\textbf{Metatheory}]\label{proposition:meta_level_numerals_satisfy_syntactic_formulas_if_they_are_Godel_numbers}
+\begin{lemma}[\textbf{Metatheory}]\label{lemma:meta_level_numerals_satisfy_syntactic_formulas_if_they_are_Godel_numbers}
 	Let $\rm{n}$ be a meta-level number and let
 	$$n \equiv \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0)$$
 	be a closed term of $\mathrm{PRA}$. Then the following assertions hold.
 	\begin{enumerate}[label=\emph{\textbf{(\arabic*)}}, leftmargin=3.0em]
-		\item If $\mathrm{PRA}\vdash \mathrm{Var}(n)$, then $n$ is a G{\"o}del number of a variable in $\mathrm{PRA}$.
-		\item If $\mathrm{PRA}\vdash \mathrm{PrimFun}(n)$, then $n$ is a G{\"o}del number of a primitive recursive function in $\mathrm{PRA}$.
-		\item If $\mathrm{PRA}\vdash \mathrm{Term}(n)$, then $n$ is a G{\"o}del number of a term in $\mathrm{PRA}$.
-		\item If $\mathrm{PRA}\vdash \mathrm{Eq}(n)$, then $n$ is a G{\"o}del number of an equality formula in $\mathrm{PRA}$.
-		\item If $\mathrm{PRA}\vdash \mathrm{Form}(n)$, then $n$ is a G{\"o}del number of a formula in $\mathrm{PRA}$.
-		\item If $\mathrm{PRA}\vdash \mathrm{PAxiom}(n)$, then $n$ is a G{\"o}del number of a propositional axiom in $\mathrm{PRA}$.
-		\item If $\mathrm{PRA}\vdash \mathrm{QAxiom}(n)$, then $n$ is a G{\"o}del number of an quantifier axiom in $\mathrm{PRA}$.
-		\item If $\mathrm{PRA}\vdash \mathrm{EqAxiom}(n)$, then $n$ is a G{\"o}del number of an equality axiom in $\mathrm{PRA}$.
-		\item If $\mathrm{PRA}\vdash \mathrm{Axiom}(n)$, then $n$ is a G{\"o}del number of a logical axiom in $\mathrm{PRA}$.
+		\item If $\mathrm{PRA}\vdash \mathrm{Var}(n)$, then $\mathrm{PRA}$ proves that $n$ is a G{\"o}del number of a variable.
+		\item If $\mathrm{PRA}\vdash \mathrm{PrimFun}(n)$, then $\mathrm{PRA}$ proves that $n$ is a G{\"o}del number of a primitive recursive function.
+		\item If $\mathrm{PRA}\vdash \mathrm{Term}(n)$, then $\mathrm{PRA}$ proves that $n$ is a G{\"o}del number of a term.
+		\item If $\mathrm{PRA}\vdash \mathrm{Eq}(n)$, then $\mathrm{PRA}$ proves that $n$ is a G{\"o}del number of an equality formula.
+		\item If $\mathrm{PRA}\vdash \mathrm{Form}(n)$, then $\mathrm{PRA}$ proves that $n$ is a G{\"o}del number of a formula.
+		\item If $\mathrm{PRA}\vdash \mathrm{PAxiom}(n)$, then $\mathrm{PRA}$ proves that $n$ is a G{\"o}del number of a propositional axiom.
+		\item If $\mathrm{PRA}\vdash \mathrm{QAxiom}(n)$, then $\mathrm{PRA}$ proves that $n$ is a G{\"o}del number of an quantifier axiom.
+		\item If $\mathrm{PRA}\vdash \mathrm{EqAxiom}(n)$, then $\mathrm{PRA}$ proves that $n$ is a G{\"o}del number of an equality axiom.
+		\item If $\mathrm{PRA}\vdash \mathrm{Axiom}(n)$, then $\mathrm{PRA}$ proves that $n$ is a G{\"o}del number of a logical axiom.
 	\end{enumerate}
-\end{proposition}
-\begin{proof}
+\end{lemma}
+\begin{proof}[Proof of the lemma]
 	We use Proposition \ref{proposition:meta_level_computation_of_primitive_recursive_functions} applied to $\mathrm{lh}$ and $i$-th element function of a sequence. In order to prove that that some numbers $\mathrm{PRA}$-provably smaller than $n$ are represented by meta-level iteration of $\bd{S}$ applied to the zero we use Proposition \ref{proposition:PRA_intial_fragment_consists_of_meta_level_numerals}.
 
 	We prove \textbf{(1)}. Note that
@@ -2049,47 +2105,85 @@ This section is devoted to important meta-theoretic results that justify formali
 	Finally, the proof of \textbf{(9)} goes by complete meta-level induction on $\rm{n}$. We left the details for the reader.
 \end{proof}
 
-\begin{corollary}[\textbf{Metatheory}]\label{corollary:meta_level_numerals_satisfy_formal_modus_ponens_if_they_Godel_encode_modus_ponens}
-	Let $\rm{n},\rm{m},\rm{k}$ be a meta-level numbers and let
-	$$n \equiv \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0),m \equiv \underbrace{\bd{S}...\bd{S}}_{\rm{m}}(0),k \equiv \underbrace{\bd{S}...\bd{S}}_{\rm{k}}(0)$$
-	be closed terms of $\mathrm{PRA}$. If $\mathrm{MP}(n,m,k)$, then there are formulas $\Phi(\vec{n}),\Psi(\vec{n})$ of $\mathrm{PRA}$ such that
-	$$\mathrm{PRA} \vdash \left(n \meq \godel{\Phi(\vec{n})}\right) \mand \left(m \meq \godel{\Phi(\vec{n})\mra \Psi(\vec{n})}\right) \mand \left(k \meq \godel{\Psi(\vec{n})}\right)$$
-\end{corollary}
-\begin{proof}
-	Follows immediately from Proposition \ref{proposition:meta_level_numerals_satisfy_syntactic_formulas_if_they_are_Godel_numbers}.
+\begin{proof}[Proof of the theorem]
+	Let $\bd{\Phi}$ be one of meta-predicates in the statement and let $\Phi(n)$ be its translation to a formula of $\mathrm{PRA}$ in Table \ref{table:translation_from_metatheory_to_formulas_of_PRA}.
+
+	Suppose that $\rm{n}$ is a meta-level number such that there exist expression $e$ of the language $\mathrm{PRA}$ such that $\bd{\Phi}$ holds for $e$ and
+	$$\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0) \meq \godel{e}$$
+	Then $\mathrm{PRA} \vdash \Phi(\godel{e})$ according to Fact \ref{fact:each_godel_code_is_meta_numeral_and_syntax_is_preserved}. Since $\Gamma$ is an extension of $\mathrm{PRA}$, we derive that $\Gamma \vdash \Phi(\godel{e})$ and hence $\Gamma \vdash \Phi(\underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0))$.
+
+	Assume that $\rm{n}$ is a meta-level number such that $\Gamma \nvdash \mneg \Phi(\underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0))$. Note that $\Gamma$ is consistent. Proposition \ref{proposition:meta_level_computation_of_primitive_recursive_functions} implies that either $\mathrm{PRA} \vdash \Phi(\underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0))$ or $\mathrm{PRA} \vdash \mneg \Phi(\underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0))$. Since $\Gamma$ is a consistent extension of $\mathrm{PRA}$, we infer that $\mathrm{PRA} \vdash \Phi(\underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0))$. Next Lemma \ref{lemma:meta_level_numerals_satisfy_syntactic_formulas_if_they_are_Godel_numbers} implies that there exists an expression $e$ that satisfies $\bd{\Phi}$ such that $\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0) \meq \godel{e}$. Thus $\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0) \meq \godel{e}$.
+
+	Combining these arguments we deduce that $\Phi(n)$ represents $\bd{\Phi}$ in $\Gamma$.
 \end{proof}
 
-\begin{theorem}[\textbf{Metatheory}]
-	Let $\Gamma$ be a consistent extension of $\mathrm{PRA}$ and let $\gamma$ be a predicate on formulas of $\mathrm{PRA}$. Suppose that
-	$$\Gamma \vdash \gamma\big(\underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0)\big)$$
-	if and only if there exists a formula $\Phi(\vec{n})$ of $\mathrm{PRA}$ such that $\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{n}}(0) \meq \godel{\Phi(\vec{n})}$ for every meta-level number $\rm{n}$.
-
-	Let $\rm{p}$ be a meta-level number and let $\Phi(\vec{n})$ be a formula of $\mathrm{PRA}$. Then the following assertions are equivalent.
-	\begin{enumerate}[label=\emph{\textbf{(\roman*)}}, leftmargin=3.0em]
-		\item $\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0) \meq \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}}$ for some proof
-		      $$D_{\rm{1}},...,D_{\rm{m}}$$
-		      of $\Phi(\vec{n})$ in $\Gamma$.
-		\item $\Gamma \vdash \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\godel{\Phi(\vec{n})})$.
-	\end{enumerate}
+\begin{theorem}[\textbf{Metatheory}]\label{theorem:meta_modus_ponens_is_representable}
+	Let $\Gamma$ be an extension of $\mathrm{PRA}$. Then predicate
+	\begin{itemize}
+		\item[] $\underset{\scriptsize 3}{\rule{0.25cm}{0.15mm}}$ follows by modus ponens from $\underset{\scriptsize 1}{\rule{0.25cm}{0.15mm}}$ and $\underset{\scriptsize 2}{\rule{0.25cm}{0.15mm}}$
+	\end{itemize}
+	is represented by $\mathrm{MP}(\phi,\psi,\rho)$ in $\Gamma$.
 \end{theorem}
 \begin{proof}
-  By Proposition \ref{proposition:Godel_coding_preserves_proofs} we infer
-	$$\Gamma \vdash \mathrm{Prf}_{\gamma}(\godel{D_{\rm{1}}}...\godel{D_{\rm{m}}},\godel{\Phi(\vec{n})})$$
-	Since $\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0) \meq \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}}$, it follows that $\Gamma \vdash \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\godel{\Phi(\vec{n})})$. This proves that \textbf{(i)} implies \textbf{(ii)}.
+	The proof is similar to the one of Theorem \ref{theorem:representability_of_basic_syntactic_predicates}. The details are left for the reader as an exercise.
+\end{proof}
 
-	Suppose that $\Gamma \vdash \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\godel{\Phi(\vec{n})})$. According to Proposition \ref{proposition:meta_level_computation_of_primitive_recursive_functions} it follows that there exist $\rm{m}$ and $\rm{d_{i + 1}}$ for $\rm{0} \mleq \rm{i} \mle \rm{m}$ such that $\mathrm{PRA}$ proves that
-	$$\mathrm{lh}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0)) \meq \underbrace{\bd{S}...\bd{S}}_{\rm{m}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0)_{\underbrace{\bd{S}...\bd{S}}_{\rm{i}}(0)} \meq \underbrace{\bd{S}...\bd{S}}_{\rm{d_{i+1}}}(0)$$
-	Next since $\Gamma \vdash \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\godel{\Phi(\vec{n})})$, we infer that for every $\rm{1} \mleq \rm{i} \mleq \rm{m}$ there are three options
-	\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=3.0em]
-		\item $\Gamma \vdash \gamma(\underbrace{\bd{S}...\bd{S}}_{\rm{d_i}}(0)$. Then there exists formula $D_{\rm{i}}$ in $\Gamma$ such that $\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{d_i}}(0) \meq \godel{D_{\rm{i}}}$.
-		\item $\Gamma \vdash \mathrm{Axiom}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_i}}(0))$. By consistency of $\Gamma$ and Proposition \ref{proposition:meta_level_computation_of_primitive_recursive_functions} it follows that $\mathrm{PRA} \vdash \mathrm{Axiom}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_i}}(0)$. Proposition \ref{proposition:meta_level_numerals_satisfy_syntactic_formulas_if_they_are_Godel_numbers} implies that there exists a logical axiom $D_{\rm{i}}$ such that $\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{d_i}}(0) \meq \godel{D_{\rm{i}}}$. Hence $\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{d_i}}(0) \meq \godel{D_{\rm{i}}}$ and $D_{\rm{i}}$ is a logical axiom.
-		\item There are $\rm{j},\rm{k} \mle \rm{i}$ such that $\Gamma \vdash \mathrm{MP}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_j}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{d_k}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{d_i}}(0))$. By consistency of $\Gamma$ and Proposition \ref{proposition:meta_level_computation_of_primitive_recursive_functions} it follows that  $\mathrm{PRA} \vdash \mathrm{MP}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_j}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{d_k}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{d_i}}(0))$. Corollary \ref{corollary:meta_level_numerals_satisfy_formal_modus_ponens_if_they_Godel_encode_modus_ponens} implies that there exist formulas $D_{\rm{j}},D_{\rm{k}},D_{\rm{i}}$ such that $\mathrm{PRA}$ proves that
-		      $$\underbrace{\bd{S}...\bd{S}}_{\rm{d_j}}(0)\meq \godel{D_{\rm{j}}},\underbrace{\bd{S}...\bd{S}}_{\rm{d_k}}(0) \meq \godel{D_{\rm{k}}},\underbrace{\bd{S}...\bd{S}}_{\rm{d_i}}(0) \meq \godel{D_{\rm{i}}},D_{\rm{k}} \equiv D_{\rm{j}} \mra D_{\rm{i}}$$
-		      Hence $\Gamma$ proves the same.
+\begin{definition}
+	Let $\Gamma$ be an extension of $\mathrm{PRA}$ and let $\gamma$ be a predicate on formulas of $\mathrm{PRA}$. Suppose that the following assertions hold.
+	\begin{enumerate}[label=\textbf{(\arabic*)}, leftmargin=3.0em]
+		\item For every meta-level number $\rm{l}$ if there exists a formula $\Phi(\vec{n})$ in $\Gamma$ such that
+		      $$\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \meq \godel{\Phi(\vec{n})}$$
+		      then
+		      $$\Gamma \vdash \gamma(\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$$
+		\item For every meta-level number $\rm{l}$ if
+		      $$\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \mneq \godel{\Phi(\vec{n})}$$
+		      for all formulas $\Phi(\vec{n})$ in $\Gamma$, then
+		      $$\Gamma \vdash \mneg \gamma(\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$$
 	\end{enumerate}
-	Therefore, there exists a proof
-	$$D_{\rm{1}},...,D_{\rm{m}}$$
-	of $\Phi(\vec{n})$ in $\Gamma$ and $\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0) \meq \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}}$. Thus \textbf{(ii)} implies \textbf{(i)}.
+	Then $\gamma$ \textit{represents} $\Gamma$.
+\end{definition}
+
+\begin{theorem}[\textbf{Metatheory}]\label{theorem:if_axioms_are_representable_by_predicate_on_formulas_then_proofs_are_representable}
+	Let $\Gamma$ be an extension of $\mathrm{PRA}$ and let $\gamma$ be a predicate on formulas of $\mathrm{PRA}$ that represents $\Gamma$. Then
+	\begin{itemize}
+		\item[]	$\underset{\scriptsize 1}{\rule{0.25cm}{0.15mm}}$ is a proof of $\underset{\scriptsize 2}{\rule{0.25cm}{0.15mm}}$ in $\Gamma$
+	\end{itemize}
+	is represented by $\mathrm{Prf}_{\gamma}(p,\phi)$ in $\Gamma$.
+\end{theorem}
+\noindent
+For the proof we need the following result. 
+
+\begin{lemma}
+	Let $\Gamma$ be an extension of $\mathrm{PRA}$ and let $\gamma$ be a predicate on formulas of $\mathrm{PRA}$ that represents $\Gamma$. Let $\rm{p},\rm{l}$ be meta-level numbers. Then either
+	$$\Gamma \vdash \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$$
+	or
+	$$\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$$
+\end{lemma}
+\begin{proof}[Proof of the lemma]
+	According to Proposition \ref{proposition:meta_level_computation_of_primitive_recursive_functions} there exist $\rm{m}$ and $\rm{d_{i + 1}}$ for $\rm{0} \mleq \rm{i} \mle \rm{m}$ such that $\mathrm{PRA}$ proves that
+	$$\mathrm{lh}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0)) \meq \underbrace{\bd{S}...\bd{S}}_{\rm{m}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0)_{\underbrace{\bd{S}...\bd{S}}_{\rm{i}}(0)} \meq \underbrace{\bd{S}...\bd{S}}_{\rm{d_{i+1}}}(0)$$
+	If $\rm{m}$ is zero, then $\mathrm{PRA} \vdash \mneg \mathrm{Seq}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0))$ and hence $\Gamma \vdash \mneg \mathrm{Seq}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0))$. In particular, we infer that $\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$. Suppose that $\rm{m}$ is positive. Next if for some $\rm{0} \mleq \rm{i} \mle \rm{m}$ we have $\mathrm{PRA} \nvdash \mathrm{Form}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_{i+1}}}(0))$, then Proposition \ref{proposition:meta_level_computation_of_primitive_recursive_functions} implies that $\mathrm{PRA} \vdash \mneg \mathrm{Form}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_{i+1}}}(0))$. Thus $\Gamma \vdash \mneg \mathrm{Form}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_{i+1}}}(0))$ and hence also
+	$$\Gamma \vdash \mneg \mathrm{Form}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0)_{\underbrace{\bd{S}...\bd{S}}_{\rm{i}}(0)})$$
+	This shows that $\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$. Thus $\mathrm{PRA} \vdash \mathrm{Form}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_{i}}}(0))$ for every $\rm{1} \mleq \rm{i} \mleq \rm{m}$. Hence by Theorem \ref{theorem:representability_of_basic_syntactic_predicates} for every $\rm{1} \mleq \rm{i} \mleq \rm{m}$ there exists a formula $D_{\rm{i}}$ of $\mathrm{PRA}$ such that
+	$$\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0) \meq \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}}$$
+	If $\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \mneq \godel{D_{\rm{m}}}$, then $\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \mneq \godel{D_{\rm{m}}}$. Hence $\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$. Suppose that $\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \meq \godel{D_{\rm{m}}}$.	Next suppose that there exists $\rm{1} \mleq \rm{i} \mleq \rm{m}$ such that all three assertions hold.
+	\begin{enumerate}[label=\textbf{(\arabic*)}, leftmargin=3.0em]
+		\item $D_{\rm{i}}$ is not in $\Gamma$.
+		\item $D_{\rm{i}}$ is not a logical axiom.
+		\item $D_{\rm{k}}$ is not $D_{\rm{j}}\mra D_{\rm{i}}$ for all $\rm{j},\rm{k}\mle \rm{i}$.
+	\end{enumerate}
+	Then by \textbf{(1)} and the fact that $\gamma$ represents $\Gamma$ we infer that $\Gamma \vdash \mneg \gamma(\godel{D_{\rm{i}}})$. According to \textbf{(2)} and Theorem \ref{theorem:representability_of_basic_syntactic_predicates} we derive that $\Gamma \vdash \mneg \mathrm{Axiom}(\godel{D_{\rm{i}}})$. Finally, from \textbf{(3)} and Theorem \ref{theorem:meta_modus_ponens_is_representable} we infer that $\Gamma \vdash \mneg \mathrm{MP}(\godel{D_{\rm{j}}},\godel{D_{\rm{k}}},\godel{D_{\rm{i}}})$ for all $\rm{j},\rm{k} \mle \rm{i}$. Combining all these observation we deduce that $\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$. Thus we may additionally assume that for every $\rm{1} \mleq \rm{i} \mleq \rm{m}$ we have either $D_{\rm{i}}$ is in $\Gamma$ or $D_{\rm{i}}$ is a logical axiom or $D_{\rm{i}}$ follows by modus ponens from $D_{\rm{j}},D_{\rm{k}}$ for some $\rm{j},\rm{k} \mle \rm{i}$. Thus by Proposition \ref{proposition:Godel_coding_preserves_proofs} and
+	$$\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0) \meq \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}},\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \meq \godel{D_{\rm{m}}}$$
+	we derive that $\Gamma \vdash \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$.
+\end{proof}
+
+\begin{proof}
+  Fix meta-level numbers $\rm{p},\rm{l}$.
+
+  Suppose that $D_{\rm{1}},...,D_{\rm{m}}$ is a proof of a formula $\Phi(\vec{n})$ in $\Gamma$ such that
+	$$\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0) \meq \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}},\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \meq \godel{\Phi(\vec{n})}$$
+	By Proposition \ref{proposition:Godel_coding_preserves_proofs} we infer $\Gamma \vdash \mathrm{Prf}_{\gamma}(\godel{D_{\rm{1}}}...\godel{D_{\rm{m}}},\godel{\Phi(\vec{n})})$. Thus $\Gamma \vdash \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$.
+
 \end{proof}
 
 \small
