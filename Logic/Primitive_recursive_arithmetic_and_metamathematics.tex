@@ -1835,7 +1835,7 @@ The following result hold.
 	is equivalent in $\mathrm{PRA} + \cI\Sigma_1$ to a $\Sigma_1$-formula. Hence also $\mathrm{Pr}_{\gamma}(\phi)$ is equivalent in $\mathrm{PRA} + \cI\Sigma_1$ to a $\Sigma_1$-formula.
 \end{proof}
 
-\section{Tarski theorem on undefinability of truth and first incompleteness theorem}
+\section{Tarski theorem on undefinability of truth}
 \noindent
 In this section we apply fixed point lemma to prove syntactic variant of important result due to Tarski.
 
@@ -2153,28 +2153,30 @@ We first prove the following result.
 \noindent
 For the proof we need the following result. 
 
-\begin{lemma}
+\begin{lemma}\label{lemma:if_collection_of_formulas_is_representable_then_either_it_entails_that_meta_level_numbers_do_not_satisfy_provability_or_it_entails_that_they_encode_a_proof}
 	Let $\Gamma$ be an extension of $\mathrm{PRA}$ and let $\gamma$ be a predicate on formulas of $\mathrm{PRA}$ that represents $\Gamma$. Let $\rm{p},\rm{l}$ be meta-level numbers. Then either
-	$$\Gamma \vdash \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$$
-	or
 	$$\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$$
+	or there exists a proof 
+  $$D_{\rm{1}},...,D_{\rm{m}}$$
+  in $\Gamma$ such that
+	$$\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0) \meq \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}},\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \meq \godel{D_{\rm{m}}}$$
 \end{lemma}
 \begin{proof}[Proof of the lemma]
-	According to Proposition \ref{proposition:meta_level_computation_of_primitive_recursive_functions} there exist $\rm{m}$ and $\rm{d_{i + 1}}$ for $\rm{0} \mleq \rm{i} \mle \rm{m}$ such that $\mathrm{PRA}$ proves that
+  Fix meta-level numbers $\rm{p},\rm{l}$. Assume that $\Gamma \nvdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$. 
+
+  According to Proposition \ref{proposition:meta_level_computation_of_primitive_recursive_functions} there exist $\rm{m}$ and $\rm{d_{i + 1}}$ for $\rm{0} \mleq \rm{i} \mle \rm{m}$ such that $\mathrm{PRA}$ proves that
 	$$\mathrm{lh}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0)) \meq \underbrace{\bd{S}...\bd{S}}_{\rm{m}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0)_{\underbrace{\bd{S}...\bd{S}}_{\rm{i}}(0)} \meq \underbrace{\bd{S}...\bd{S}}_{\rm{d_{i+1}}}(0)$$
-	If $\rm{m}$ is zero, then $\mathrm{PRA} \vdash \mneg \mathrm{Seq}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0))$ and hence $\Gamma \vdash \mneg \mathrm{Seq}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0))$. In particular, we infer that $\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$. Suppose that $\rm{m}$ is positive. Next if for some $\rm{0} \mleq \rm{i} \mle \rm{m}$ we have $\mathrm{PRA} \nvdash \mathrm{Form}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_{i+1}}}(0))$, then Proposition \ref{proposition:meta_level_computation_of_primitive_recursive_functions} implies that $\mathrm{PRA} \vdash \mneg \mathrm{Form}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_{i+1}}}(0))$. Thus $\Gamma \vdash \mneg \mathrm{Form}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_{i+1}}}(0))$ and hence also
-	$$\Gamma \vdash \mneg \mathrm{Form}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0)_{\underbrace{\bd{S}...\bd{S}}_{\rm{i}}(0)})$$
-	This shows that $\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$. Thus $\mathrm{PRA} \vdash \mathrm{Form}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_{i}}}(0))$ for every $\rm{1} \mleq \rm{i} \mleq \rm{m}$. Hence by Theorem \ref{theorem:representability_of_basic_syntactic_predicates} for every $\rm{1} \mleq \rm{i} \mleq \rm{m}$ there exists a formula $D_{\rm{i}}$ of $\mathrm{PRA}$ such that
+	If $\rm{m}$ is zero, then $\mathrm{PRA} \vdash \mneg \mathrm{Seq}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0))$ and hence $\Gamma \vdash \mneg \mathrm{Seq}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0))$. This proves that $\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$ and hence gives rise to a contradiction. Thus $\rm{m}$ is positive. Next if for some $\rm{0} \mleq \rm{i} \mle \rm{m}$ we have $\mathrm{PRA} \nvdash \mathrm{Form}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_{i+1}}}(0))$, then Proposition \ref{proposition:meta_level_computation_of_primitive_recursive_functions} implies that $\mathrm{PRA} \vdash \mneg \mathrm{Form}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_{i+1}}}(0))$. Thus $\Gamma \vdash \mneg \mathrm{Form}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_{i+1}}}(0))$ and hence also $\Gamma \vdash \mneg \mathrm{Form}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0)_{\underbrace{\bd{S}...\bd{S}}_{\rm{i}}(0)})$. This shows that $\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$ and hence gives rise to a contradiction. Thus $\mathrm{PRA} \vdash \mathrm{Form}(\underbrace{\bd{S}...\bd{S}}_{\rm{d_{i}}}(0))$ for every $\rm{1} \mleq \rm{i} \mleq \rm{m}$. Hence by Theorem \ref{theorem:representability_of_basic_syntactic_predicates} for every $\rm{1} \mleq \rm{i} \mleq \rm{m}$ there exists a formula $D_{\rm{i}}$ of $\mathrm{PRA}$ such that
 	$$\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0) \meq \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}}$$
-	If $\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \mneq \godel{D_{\rm{m}}}$, then $\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \mneq \godel{D_{\rm{m}}}$. Hence $\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$. Suppose that $\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \meq \godel{D_{\rm{m}}}$.	Next suppose that there exists $\rm{1} \mleq \rm{i} \mleq \rm{m}$ such that all three assertions hold.
+	If $\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \mneq \godel{D_{\rm{m}}}$, then $\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \mneq \godel{D_{\rm{m}}}$. Hence $\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$. Thus $\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \meq \godel{D_{\rm{m}}}$.	Next suppose that there exists $\rm{1} \mleq \rm{i} \mleq \rm{m}$ such that all three assertions hold.
 	\begin{enumerate}[label=\textbf{(\arabic*)}, leftmargin=3.0em]
 		\item $D_{\rm{i}}$ is not in $\Gamma$.
 		\item $D_{\rm{i}}$ is not a logical axiom.
 		\item $D_{\rm{k}}$ is not $D_{\rm{j}}\mra D_{\rm{i}}$ for all $\rm{j},\rm{k}\mle \rm{i}$.
 	\end{enumerate}
-	Then by \textbf{(1)} and the fact that $\gamma$ represents $\Gamma$ we infer that $\Gamma \vdash \mneg \gamma(\godel{D_{\rm{i}}})$. According to \textbf{(2)} and Theorem \ref{theorem:representability_of_basic_syntactic_predicates} we derive that $\Gamma \vdash \mneg \mathrm{Axiom}(\godel{D_{\rm{i}}})$. Finally, from \textbf{(3)} and Theorem \ref{theorem:meta_modus_ponens_is_representable} we infer that $\Gamma \vdash \mneg \mathrm{MP}(\godel{D_{\rm{j}}},\godel{D_{\rm{k}}},\godel{D_{\rm{i}}})$ for all $\rm{j},\rm{k} \mle \rm{i}$. Combining all these observation we deduce that $\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$. Thus we may additionally assume that for every $\rm{1} \mleq \rm{i} \mleq \rm{m}$ we have either $D_{\rm{i}}$ is in $\Gamma$ or $D_{\rm{i}}$ is a logical axiom or $D_{\rm{i}}$ follows by modus ponens from $D_{\rm{j}},D_{\rm{k}}$ for some $\rm{j},\rm{k} \mle \rm{i}$. Thus by Proposition \ref{proposition:Godel_coding_preserves_proofs} and
-	$$\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0) \meq \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}},\mathrm{PRA} \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \meq \godel{D_{\rm{m}}}$$
-	we derive that $\Gamma \vdash \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$.
+  Then by \textbf{(1)} and the fact that $\gamma$ represents $\Gamma$ we infer that $\Gamma \vdash \mneg \gamma(\godel{D_{\rm{i}}})$. According to \textbf{(2)} and Theorem \ref{theorem:representability_of_basic_syntactic_predicates} we derive that $\Gamma \vdash \mneg \mathrm{Axiom}(\godel{D_{\rm{i}}})$. Finally, from \textbf{(3)} and Theorem \ref{theorem:meta_modus_ponens_is_representable} we infer that $\Gamma \vdash \mneg \mathrm{MP}(\godel{D_{\rm{j}}},\godel{D_{\rm{k}}},\godel{D_{\rm{i}}})$ for all $\rm{j},\rm{k} \mle \rm{i}$. Combining all these observation we deduce that $\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$. This contradiction shows that we may additionally assume that for every $\rm{1} \mleq \rm{i} \mleq \rm{m}$ either $D_{\rm{i}}$ is in $\Gamma$ or $D_{\rm{i}}$ is a logical axiom or $D_{\rm{i}}$ follows by modus ponens from $D_{\rm{j}},D_{\rm{k}}$ for some $\rm{j},\rm{k} \mle \rm{i}$. Since $\Gamma$ is an extension of $\mathrm{PRA}$, we infer 
+	$$\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0) \meq \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}},\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \meq \godel{D_{\rm{m}}}$$
+  and in addition $D_{\rm{1}},...,D_{\rm{m}}$ is a proof in $\Gamma$.
 \end{proof}
 
 \begin{proof}
@@ -2183,9 +2185,11 @@ For the proof we need the following result.
   Suppose that $D_{\rm{1}},...,D_{\rm{m}}$ is a proof of a formula $\Phi(\vec{n})$ in $\Gamma$ such that
 	$$\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0) \meq \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}},\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0) \meq \godel{\Phi(\vec{n})}$$
 	By Proposition \ref{proposition:Godel_coding_preserves_proofs} we infer $\Gamma \vdash \mathrm{Prf}_{\gamma}(\godel{D_{\rm{1}}}...\godel{D_{\rm{m}}},\godel{\Phi(\vec{n})})$. Thus $\Gamma \vdash \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\underbrace{\bd{S}...\bd{S}}_{\rm{l}}(0))$.
-
+  
+  Combining this with Lemma \ref{lemma:if_collection_of_formulas_is_representable_then_either_it_entails_that_meta_level_numbers_do_not_satisfy_provability_or_it_entails_that_they_encode_a_proof} we derive that the statement holds.
 \end{proof}
 
+\section{G{\"o}del's first incompleteness theorem and Rosser's trick} 
 \small
 \bibliographystyle{apalike}
 \bibliography{../zzz}
