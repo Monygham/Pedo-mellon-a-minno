@@ -754,7 +754,7 @@ For the proof we need the following result
 	$$= \mathrm{rem}\left(G(m) \mplus (\tilde{k} \dotminus G(m)), F(i)\right) \underbrace{=}_{\mathrm{Proposition}\,\ref{proposition:truncated_subtraction_and_difference}} \mathrm{rem}(\tilde{k},F(i)) \meq G(i)$$
 	for all $i \mle m$. Moreover, we have
 	$$\mathrm{rem}\left(\tilde{n}, F(m)\right) \meq \mathrm{rem}\left(a\mdot F(m) \mdot (\tilde{k} \dotminus G(m)) \mplus G(m), F(m)\right) \meq \mathrm{rem}(G(m), F(m)) \meq G(m)$$
-	Note that $n \meq \mathrm{rem}\left(\tilde{x},\prod_{i \mle m \mplus 1}F(i)\right)$ also satisfies these assertions and
+	Note that $n \meq \mathrm{rem}\left(\tilde{n},\prod_{i \mle m \mplus 1}F(i)\right)$ also satisfies these assertions and
 	$$n \mle \prod_{i \mle m \mplus 1}F(i)$$
 	This completes the proof.
 \end{proof}
@@ -1004,7 +1004,7 @@ In this section we formalize finite sequences in $\mathrm{PRA}$ and prove import
 		\item $\mathrm{lh}(n\frown m) \meq \mathrm{lh}(n) \mplus \mathrm{lh}(m)$
 		\item $(n \frown m)_i \meq \begin{cases}
 				      n_i & \mbox{ if }i \mle \mathrm{lh}(n)                                            \\
-				      m_i & \mbox{ if }\mathrm{lh}(n) \mleq i \mle \mathrm{lh}(n) \mplus \mathrm{lh}(m) \\
+              m_{i \dotminus \mathrm{lh}(n)} & \mbox{ if }\mathrm{lh}(n) \mleq i \mle \mathrm{lh}(n) \mplus \mathrm{lh}(m) \\
 			      \end{cases}$
 	\end{enumerate}
 \end{corollary}
@@ -2210,7 +2210,7 @@ For the proof we need the following result.
 		      $$\mexists_{\vec{m}}\,\Phi(\vec{m},\vec{n})$$
 		      where $\Phi(\vec{m},\vec{n})$ is a $\Pi_{\rm{n}}$-formula.
 		\item The class $\Pi_{\rm{n+1}}$ for $\rm{n} \geq \rm{1}$ consists of all formulas of the form
-		      $$\mexists_{\vec{m}}\,\Phi(\vec{m},\vec{n})$$
+		      $$\mforall_{\vec{m}}\,\Phi(\vec{m},\vec{n})$$
 		      where $\Phi(\vec{m},\vec{n})$ is a $\Sigma_{\rm{n}}$-formula.
 	\end{enumerate}
 	The collection of all classes defined above is the \textit{arithmetical hierarchy}.
@@ -2282,10 +2282,10 @@ The following result hold.
 	Let $\rm{n}$ be a positive meta-level number. The following assertions hold.
 	\begin{enumerate}[label=\emph{\textbf{(\arabic*)}}, leftmargin=3.0em]
 		\item $\cC\Sigma_{\rm{n}}$ is provable in $\mathrm{PRA}+\cI\Sigma_{n}$.
-    \item For every formula $\Phi(\vec{n},n)$ in $\Sigma_{\rm{n}}$, there exists a formula $\Psi(\vec{n})$ in $\Sigma_{\rm{n}}$ such that
-      $$\mathrm{PRA} + \cI\Sigma_{\rm{n}}\vdash \mforall_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n})$$
-    \item  For every formula $\Phi(\vec{n},n)$ in $\Pi_{\rm{n}}$, there exists a formula $\Psi(\vec{n})$ in $\Pi_{\rm{n}}$ such that
-      $$\mathrm{PRA} + \cI\Sigma_{\rm{n}}\vdash \mexists_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n})$$
+    \item For every formula $\Phi(\vec{n},n)$ in $\Sigma_{\rm{n}}$, there exists a formula $\Psi(\vec{n},k)$ in $\Sigma_{\rm{n}}$ such that
+      $$\mathrm{PRA} + \cI\Sigma_{\rm{n}}\vdash \mforall_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n},k)$$
+    \item  For every formula $\Phi(\vec{n},n)$ in $\Pi_{\rm{n}}$, there exists a formula $\Psi(\vec{n},k)$ in $\Pi_{\rm{n}}$ such that
+      $$\mathrm{PRA} + \cI\Sigma_{\rm{n}}\vdash \mexists_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n},k)$$
 	\end{enumerate}
 \end{theorem}
 \noindent
@@ -2294,10 +2294,10 @@ The proof depends on two lemmas.
 \begin{lemma}[$\Gamma$-\textbf{schema}]\label{lemma:collection_implies_closedness_under_bounded_quantifiers}
 	Let $\rm{n}$ be a meta-level number. Suppose that $\Gamma$ is a collection of formulas of $\mathrm{PRA}$ that proves all instances of $\cC\Sigma_{\rm{n}}$. Then the following assertions hold.
 	\begin{enumerate}[label=\emph{\textbf{(\arabic*)}}, leftmargin=3.0em]
-    \item For every formula $\Phi(\vec{n},n)$ in $\Sigma_{\rm{n}}$ there exists a formula $\Psi(\vec{n})$ in $\Sigma_{\rm{n}}$ such that
-      $$\Gamma \vdash \mforall_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n})$$
-    \item  For every formula $\Phi(\vec{n},n)$ in $\Pi_{\rm{n}}$ there exists a formula $\Psi(\vec{n})$ in $\Pi_{\rm{n}}$ such that
-      $$\Gamma \vdash \mexists_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n})$$
+    \item For every formula $\Phi(\vec{n},n)$ in $\Sigma_{\rm{n}}$ there exists a formula $\Psi(\vec{n},k)$ in $\Sigma_{\rm{n}}$ such that
+      $$\Gamma \vdash \mforall_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n},k)$$
+    \item  For every formula $\Phi(\vec{n},n)$ in $\Pi_{\rm{n}}$ there exists a formula $\Psi(\vec{n},k)$ in $\Pi_{\rm{n}}$ such that
+      $$\Gamma \vdash \mexists_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n},k)$$
 	\end{enumerate}
 \end{lemma}
 \begin{proof}[Proof of the lemma]
@@ -2305,29 +2305,29 @@ The proof depends on two lemmas.
 
 	Let $\Phi(\vec{n},n)$ be a $\Pi_{\rm{n}}$-formula. Then formulas
 	$$\mneg \mexists_{n \mle k}\,\Phi(\vec{n},n),\,\mforall_{n \mle k}\left(\mneg \Phi(\vec{n},n)\right)$$
-  are logically equivalent. By Fact \ref{fact:Sigma_and_Pi_classes_are_complements} it follows that $\mneg \Phi(\vec{n},n)$ is logically equivalent to $\Sigma_{\rm{n}}$-formula. Combining it with \textbf{(1)} the formula $\mneg \mexists_{n \mle k}\,\Phi(\vec{n},n)$ is $\Gamma$-equivalent to $\Theta(\vec{n})$, where $\Theta(\vec{n})$ is a $\Sigma_{\rm{n}}$-formula. Again invoking Fact \ref{fact:Sigma_and_Pi_classes_are_complements} we infer that $\mneg \Theta(\vec{n})$ is logically equivalent to some $\Pi_{\rm{n}}$-formula $\Psi(\vec{n})$. Thus $\mexists_{n \mle k}\,\Phi(\vec{n},n)$ is $\Gamma$-equivalent to $\Pi_{\rm{n}}$-formula $\Psi(\vec{n})$.
+  are logically equivalent. By Fact \ref{fact:Sigma_and_Pi_classes_are_complements} it follows that $\mneg \Phi(\vec{n},n)$ is logically equivalent to $\Sigma_{\rm{n}}$-formula. Combining it with \textbf{(1)} the formula $\mneg \mexists_{n \mle k}\,\Phi(\vec{n},n)$ is $\Gamma$-equivalent to $\Theta(\vec{n},k)$, where $\Theta(\vec{n},k)$ is a $\Sigma_{\rm{n}}$-formula. Again invoking Fact \ref{fact:Sigma_and_Pi_classes_are_complements} we infer that $\mneg \Theta(\vec{n},k)$ is logically equivalent to some $\Pi_{\rm{n}}$-formula $\Psi(\vec{n},k)$. Thus $\mexists_{n \mle k}\,\Phi(\vec{n},n)$ is $\Gamma$-equivalent to $\Pi_{\rm{n}}$-formula $\Psi(\vec{n},k)$.
 \end{proof}
 
 \begin{lemma}[$\Gamma$-\textbf{schema}]\label{lemma:closure_of_Pi_under_bounded_plus_induction_for_sigma_imply_collection_for_next_level}
   Let $\rm{n}$ be a meta-level number. We adopt the convention that $\Pi_{\rm{0}}$ is the class of all primtive recursive formulas. Suppose that $\Gamma$ is a theory extending $\mathrm{PRA}$ such that the following assertions hold.
 	\begin{enumerate}[label=\emph{\textbf{(\arabic*)}}, leftmargin=3.0em]
-    \item For every formula $\Phi(\vec{n},n)$ in $\Pi_{\rm{n}}$ there exists a formula $\Psi(\vec{n})$ in $\Pi_{\rm{n}}$ such that
-      $$\Gamma \vdash \mexists_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n})$$
+    \item For every formula $\Phi(\vec{n},n)$ in $\Pi_{\rm{n}}$ there exists a formula $\Psi(\vec{n},k)$ in $\Pi_{\rm{n}}$ such that
+      $$\Gamma \vdash \mexists_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n},k)$$
     \item $\Gamma$ proves all instances of $\cI\Sigma_{\rm{n+1}}$.
 	\end{enumerate}
   Then $\Gamma$ proves all instances of $\cC\Sigma_{\rm{n+1}}$.
 \end{lemma}
 \begin{proof}[Proof of the lemma]
-  Pick a $\Pi_{\rm{n}}$-formula $\Phi(\vec{n},n,m)$. According to \textbf{(1)} there exists a $\Pi_{\rm{n}}$-formula $\Psi(\vec{n},m)$ such that
-  $$\Gamma \vdash \mexists_{m \mle l}\,\Phi(\vec{n},n,m) \mequiv \Psi(\vec{n},n)$$
+  Pick a $\Pi_{\rm{n}}$-formula $\Phi(\vec{n},n,m)$. According to \textbf{(1)} there exists a $\Pi_{\rm{n}}$-formula $\Psi(\vec{n},m,l)$ such that
+  $$\Gamma \vdash \mexists_{m \mle l}\,\Phi(\vec{n},n,m) \mequiv \Psi(\vec{n},n,l)$$
   Thus formula $\forall_{n \mle r}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)$ is $\Gamma$-equivalent to $\Sigma_{\rm{n+1}}$-formula. Hence
   $$r \mleq k \mra \exists_{l}\forall_{n \mle r}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)$$
   is $\Gamma$-equivalent to $\Sigma_{\rm{n + 1}}$-formula. Combining this with \textbf{(2)} we infer that we can apply induction schema with respect to $r$ to prove that 
   $$\Gamma, \forall_{n \mle k}\exists_m\,\Phi(\vec{n},n,m) \vdash \mforall_r\bigg(r \mleq k \mra \exists_{l}\forall_{n \mle r}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)\bigg)$$
   We left the details of this step to the reader. Hence by universal instantiation and deduction theorem
-  $$\Gamma \vdash \forall_{n \mle k}\exists_m\,\Phi(\vec{n},n,m) \mra \exists_{l}\forall_{n \mle r}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)$$
+  $$\Gamma \vdash \forall_{n \mle k}\exists_m\,\Phi(\vec{n},n,m) \mra \exists_{l}\forall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)$$
   On the other hand
-  $$\exists_{l}\forall_{n \mle r}\mexists_{m \mle l}\,\Phi(\vec{n},n,m) \mra \forall_{n \mle k}\exists_m\,\Phi(\vec{n},n,m)$$
+  $$\exists_{l}\forall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m) \mra \forall_{n \mle k}\exists_m\,\Phi(\vec{n},n,m)$$
   follows from logical axioms alone. Thus
   $$\Gamma \vdash \mforall_{\vec{n}}\bigg(\mforall_{n \mle k}\mexists_{m}\,\Phi(\vec{n},n,m) \mequiv \mexists_l\mforall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)\bigg)$$
   by universal generalization.
