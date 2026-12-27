@@ -1003,8 +1003,8 @@ In this section we formalize finite sequences in $\mathrm{PRA}$ and prove import
 	\begin{enumerate}[label=\emph{\textbf{(\arabic*)}}, leftmargin=3.0em]
 		\item $\mathrm{lh}(n\frown m) \meq \mathrm{lh}(n) \mplus \mathrm{lh}(m)$
 		\item $(n \frown m)_i \meq \begin{cases}
-				      n_i & \mbox{ if }i \mle \mathrm{lh}(n)                                            \\
-              m_{i \dotminus \mathrm{lh}(n)} & \mbox{ if }\mathrm{lh}(n) \mleq i \mle \mathrm{lh}(n) \mplus \mathrm{lh}(m) \\
+				      n_i                            & \mbox{ if }i \mle \mathrm{lh}(n)                                            \\
+				      m_{i \dotminus \mathrm{lh}(n)} & \mbox{ if }\mathrm{lh}(n) \mleq i \mle \mathrm{lh}(n) \mplus \mathrm{lh}(m) \\
 			      \end{cases}$
 	\end{enumerate}
 \end{corollary}
@@ -1389,6 +1389,181 @@ Next we formalize Hilbert-style classical calculus in $\mathrm{PRA}$.
 	The formula $\mathrm{Pr}_{\gamma}(\phi)$ is the \textit{G{\"o}del provability predicate} for $\gamma$.
 \end{definition}
 
+\section{Arithmetical hierarchy}
+
+\begin{definition}
+	We define classes $\Sigma_{\rm{n}},\Pi_{\rm{n}}$ of formulas of the language of $\mathrm{PRA}$ for $\rm{n} \geq \rm{1}$ by induction as follows.
+	\begin{enumerate}[label=\textbf{(\arabic*)}, leftmargin=3.0em]
+		\item The class $\Sigma_{\rm{1}}$ consist of all formulas of the form
+		      $$\mexists_{\vec{m}}\,\Phi(\vec{m},\vec{n})$$
+		      where $\Phi(\vec{m},\vec{n})$ is a primitive recursive formula.
+		\item The class $\Pi_{\rm{1}}$ consist of all formulas of the form
+		      $$\mforall_{\vec{m}}\,\Phi(\vec{m},\vec{n})$$
+		      where $\Phi(\vec{m},\vec{n})$ is a primitive recursive formula.
+		\item The class $\Sigma_{\rm{n+1}}$ for $\rm{n} \geq \rm{1}$ consists of all formulas of the form
+		      $$\mexists_{\vec{m}}\,\Phi(\vec{m},\vec{n})$$
+		      where $\Phi(\vec{m},\vec{n})$ is a $\Pi_{\rm{n}}$-formula.
+		\item The class $\Pi_{\rm{n+1}}$ for $\rm{n} \geq \rm{1}$ consists of all formulas of the form
+		      $$\mforall_{\vec{m}}\,\Phi(\vec{m},\vec{n})$$
+		      where $\Phi(\vec{m},\vec{n})$ is a $\Sigma_{\rm{n}}$-formula.
+	\end{enumerate}
+	The collection of all classes defined above is the \textit{arithmetical hierarchy}.
+\end{definition}
+
+\begin{fact}\label{fact:inclusions_in_arithmetical_hierarchy}
+	Let $\cO$ denote the class of all primitive recursive formulas. Then the diagram
+	\begin{center}
+		\begin{tikzpicture}
+			[on top/.style={preaction={draw=white, line width=5pt, -}}]
+			\matrix (m) [matrix of math nodes, row sep=3em, column sep=7em,text height=1.5ex, text depth=0.25ex]
+			{                 & \Sigma_{\rm{1}} & \Sigma_{\rm{2}} & ...            \\
+			              \cO &                                   &                                   &                                            \\
+			                  & \Pi_{\rm{1}}    & \Pi_{\rm{2}}    & ... \\} ;
+			\path[->,line width=1.0pt,font=\scriptsize]
+			(m-2-1) edge node[above] {$ $} (m-1-2)
+			(m-2-1) edge node[above] {$ $} (m-3-2)
+			(m-1-2) edge node[below] {$ $} (m-1-3)
+			(m-1-2) edge node[above] {$ $} (m-3-3)
+			(m-3-2) edge[on top] node[below] {$ $} (m-1-3)
+			(m-3-2) edge node[above] {$ $} (m-3-3)
+			(m-1-3) edge node[below] {$ $} (m-1-4)
+			(m-1-3) edge node[below] {$ $} (m-3-4)
+			(m-3-3) edge[on top] node[below] {$ $} (m-1-4)
+			(m-3-3) edge node[below] {$ $} (m-3-4);
+		\end{tikzpicture}
+	\end{center}
+	depicts inclusions between classes in arithmetical hierarchy.
+\end{fact}
+\begin{proof}
+	Left for the reader as an exercise.
+\end{proof}
+
+\begin{fact}[\textbf{schema}]\label{fact:Sigma_and_Pi_classes_are_complements}
+	Let $\Phi(\vec{n})$ be a formula of the language of $\mathrm{PRA}$ and let $\rm{n}$ be a meta-level number. Then the following assertions hold.
+	\begin{enumerate}[label=\emph{\textbf{(\arabic*)}}, leftmargin=3.0em]
+		\item If $\Phi(\vec{n})$ is a $\Sigma_{\rm{n}}$-formula, then $\mneg \Phi(\vec{n})$ is logically equivalent to a $\Pi_{\rm{n}}$-formula.
+		\item If $\Phi(\vec{n})$ is a $\Pi_{\rm{n}}$-formula, then $\mneg \Phi(\vec{n})$ is logically equivalent to a $\Sigma_{\rm{n}}$-formula.
+	\end{enumerate}
+\end{fact}
+\begin{proof}
+	The proof goes by induction on $\rm{n}$. The details are left for the reader as an exercise.
+\end{proof}
+
+\begin{definition}
+	Let $\rm{n}$ be a positive meta-level number. The schema
+	$$\mforall_{\vec{n}}\bigg(\big(\Phi(\vec{n},0) \mand \mforall_m\left(\Phi(\vec{n},m) \mra \Phi(\vec{n},\bd{S}(m))\right)\big) \mra \mforall_m\,\Phi(\vec{n},m)\bigg)$$
+	for $\Phi(\vec{n},m)$ in $\Sigma_{\rm{n}}$ is denoted by $\cI\Sigma_{\rm{n}}$.
+\end{definition}
+
+\begin{definition}
+	The schema
+	$$\mforall_{\vec{n}}\bigg(\mforall_{n \mle k}\mexists_{m}\,\Phi(\vec{n},n,m) \mequiv \mexists_l\mforall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)\bigg)$$
+	for primitive recursive $\Phi(\vec{n},n,m)$ is denoted by $\cC\Sigma_1$.
+
+	Let $\rm{n}$ be a positive meta-level number. The schema
+	$$\mforall_{\vec{n}}\bigg(\mforall_{n \mle k}\mexists_{m}\,\Phi(\vec{n},n,m) \mequiv \mexists_l\mforall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)\bigg)$$
+	for $\Phi(\vec{n},n,m)$ in $\Pi_{\rm{n}}$ is denoted by $\cC\Sigma_{\rm{n+1}}$.
+\end{definition}
+
+
+\begin{definition}
+	Let $\rm{n}$ be a meta-level number. Then $\mathrm{PRA} + \cI\Sigma_{\rm{n}}$ is a theory consisting of all axioms of $\mathrm{PRA}$ together with all instances of $\cI\Sigma_{\rm{n}}$.
+\end{definition}
+
+\begin{definition}
+	Let $\Gamma$ be a collection of formulas of the language of $\mathrm{PRA}$ that $\Gamma$ contains all axioms of $\mathrm{PRA}$. Then $\Gamma$ is an \textit{extension} of $\mathrm{PRA}$.
+\end{definition}
+
+\begin{definition}
+	Let $\Gamma$ be a collection of formulas of the language of $\mathrm{PRA}$ and let $\rm{n}$ be a positive meta-level number. Suppose that $\Gamma$ contains all axioms of $\mathrm{PRA} + \cI\Sigma_{\rm{n}}$. Then $\Gamma$ is an \textit{extension} of $\mathrm{PRA} + \cI\Sigma_{\rm{n}}$.
+\end{definition}
+\noindent
+The following result hold.
+
+\begin{theorem}[\theoremlabels{$\mathrm{PRA} + \cI\Sigma_{\rm{n}}$-\textbf{schema}}{collection principle}]\label{theorem:PRA_plus_induction_for_Sigma_n_proves_collection_for_Pi_n}
+	Let $\rm{n}$ be a positive meta-level number. The following assertions hold.
+	\begin{enumerate}[label=\emph{\textbf{(\arabic*)}}, leftmargin=3.0em]
+		\item $\cC\Sigma_{\rm{n}}$ is provable in $\mathrm{PRA}+\cI\Sigma_{n}$.
+		\item For every formula $\Phi(\vec{n},n)$ in $\Sigma_{\rm{n}}$, there exists a formula $\Psi(\vec{n},k)$ in $\Sigma_{\rm{n}}$ such that
+		      $$\mathrm{PRA} + \cI\Sigma_{\rm{n}}\vdash \mforall_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n},k)$$
+		\item  For every formula $\Phi(\vec{n},n)$ in $\Pi_{\rm{n}}$, there exists a formula $\Psi(\vec{n},k)$ in $\Pi_{\rm{n}}$ such that
+		      $$\mathrm{PRA} + \cI\Sigma_{\rm{n}}\vdash \mexists_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n},k)$$
+	\end{enumerate}
+\end{theorem}
+\noindent
+The proof depends on two lemmas.
+
+\begin{lemma}[$\Gamma$-\textbf{schema}]\label{lemma:collection_implies_closedness_under_bounded_quantifiers}
+	Let $\rm{n}$ be a meta-level number. Suppose that $\Gamma$ is a collection of formulas of $\mathrm{PRA}$ that proves all instances of $\cC\Sigma_{\rm{n}}$. Then the following assertions hold.
+	\begin{enumerate}[label=\emph{\textbf{(\arabic*)}}, leftmargin=3.0em]
+		\item For every formula $\Phi(\vec{n},n)$ in $\Sigma_{\rm{n}}$ there exists a formula $\Psi(\vec{n},k)$ in $\Sigma_{\rm{n}}$ such that
+		      $$\Gamma \vdash \mforall_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n},k)$$
+		\item  For every formula $\Phi(\vec{n},n)$ in $\Pi_{\rm{n}}$ there exists a formula $\Psi(\vec{n},k)$ in $\Pi_{\rm{n}}$ such that
+		      $$\Gamma \vdash \mexists_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n},k)$$
+	\end{enumerate}
+\end{lemma}
+\begin{proof}[Proof of the lemma]
+	The assertion \textbf{(1)} follows immediately from $\cC\Sigma_{\rm{n}}$. The details are left for the reader as an exercise.
+
+	Let $\Phi(\vec{n},n)$ be a $\Pi_{\rm{n}}$-formula. Then formulas
+	$$\mneg \mexists_{n \mle k}\,\Phi(\vec{n},n),\,\mforall_{n \mle k}\left(\mneg \Phi(\vec{n},n)\right)$$
+	are logically equivalent. By Fact \ref{fact:Sigma_and_Pi_classes_are_complements} it follows that $\mneg \Phi(\vec{n},n)$ is logically equivalent to $\Sigma_{\rm{n}}$-formula. Combining it with \textbf{(1)} the formula $\mneg \mexists_{n \mle k}\,\Phi(\vec{n},n)$ is $\Gamma$-equivalent to $\Theta(\vec{n},k)$, where $\Theta(\vec{n},k)$ is a $\Sigma_{\rm{n}}$-formula. Again invoking Fact \ref{fact:Sigma_and_Pi_classes_are_complements} we infer that $\mneg \Theta(\vec{n},k)$ is logically equivalent to some $\Pi_{\rm{n}}$-formula $\Psi(\vec{n},k)$. Thus $\mexists_{n \mle k}\,\Phi(\vec{n},n)$ is $\Gamma$-equivalent to $\Pi_{\rm{n}}$-formula $\Psi(\vec{n},k)$.
+\end{proof}
+
+\begin{lemma}[$\Gamma$-\textbf{schema}]\label{lemma:closure_of_Pi_under_bounded_plus_induction_for_sigma_imply_collection_for_next_level}
+	Let $\rm{n}$ be a meta-level number. We adopt the convention that $\Pi_{\rm{0}}$ is the class of all primtive recursive formulas. Suppose that $\Gamma$ is a theory extending $\mathrm{PRA}$ such that the following assertions hold.
+	\begin{enumerate}[label=\emph{\textbf{(\arabic*)}}, leftmargin=3.0em]
+		\item For every formula $\Phi(\vec{n},n)$ in $\Pi_{\rm{n}}$ there exists a formula $\Psi(\vec{n},k)$ in $\Pi_{\rm{n}}$ such that
+		      $$\Gamma \vdash \mexists_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n},k)$$
+		\item $\Gamma$ proves all instances of $\cI\Sigma_{\rm{n+1}}$.
+	\end{enumerate}
+	Then $\Gamma$ proves all instances of $\cC\Sigma_{\rm{n+1}}$.
+\end{lemma}
+\begin{proof}[Proof of the lemma]
+	Pick a $\Pi_{\rm{n}}$-formula $\Phi(\vec{n},n,m)$. According to \textbf{(1)} there exists a $\Pi_{\rm{n}}$-formula $\Psi(\vec{n},m,l)$ such that
+	$$\Gamma \vdash \mexists_{m \mle l}\,\Phi(\vec{n},n,m) \mequiv \Psi(\vec{n},n,l)$$
+	Thus formula $\forall_{n \mle r}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)$ is $\Gamma$-equivalent to $\Sigma_{\rm{n+1}}$-formula. Hence
+	$$r \mleq k \mra \exists_{l}\forall_{n \mle r}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)$$
+	is $\Gamma$-equivalent to $\Sigma_{\rm{n + 1}}$-formula. Combining this with \textbf{(2)} we infer that we can apply induction schema with respect to $r$ to prove that
+	$$\Gamma, \forall_{n \mle k}\exists_m\,\Phi(\vec{n},n,m) \vdash \mforall_r\bigg(r \mleq k \mra \exists_{l}\forall_{n \mle r}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)\bigg)$$
+	We left the details of this step to the reader. Hence by universal instantiation and deduction theorem
+	$$\Gamma \vdash \forall_{n \mle k}\exists_m\,\Phi(\vec{n},n,m) \mra \exists_{l}\forall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)$$
+	On the other hand
+	$$\exists_{l}\forall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m) \mra \forall_{n \mle k}\exists_m\,\Phi(\vec{n},n,m)$$
+	follows from logical axioms alone. Thus
+	$$\Gamma \vdash \mforall_{\vec{n}}\bigg(\mforall_{n \mle k}\mexists_{m}\,\Phi(\vec{n},n,m) \mequiv \mexists_l\mforall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)\bigg)$$
+	by universal generalization.
+\end{proof}
+
+\begin{proof}
+	We prove \textbf{(1)}. We adopt the convention that $\Pi_{\rm{0}}$ is the class of all primtive recursive formulas. The proof goes by meta-level induction. Since $\Pi_{\rm{0}}$ is closed under bounded existential quantifiers, Lemma \ref{lemma:closure_of_Pi_under_bounded_plus_induction_for_sigma_imply_collection_for_next_level} implies that $\mathrm{PRA} + \cI\Sigma_{\rm{1}}$ proves all instances of $\cC\Sigma_{\rm{1}}$. Next fix a positive meta-level number $\rm{n}$ and assume that $\mathrm{PRA} + \cI\Sigma_{\rm{n}}$ proves all instances of $\cC\Sigma_{\rm{n}}$. Since $\mathrm{PRA} + \cI\Sigma_{\rm{n+1}}$ contains $\mathrm{PRA} + \cI\Sigma_{\rm{n}}$, we infer that also $\mathrm{PRA} + \cI\Sigma_{\rm{n+1}}$ proves all instances of $\cC\Sigma_{\rm{n}}$. By Lemma \ref{lemma:collection_implies_closedness_under_bounded_quantifiers} we derive that the closure of $\Pi_{\rm{n}}$ under $\mathrm{PRA} + \cI\Sigma_{\rm{n+1}}$-equivalence is closed under bounded existential quantifiers. Next Lemma \ref{lemma:closure_of_Pi_under_bounded_plus_induction_for_sigma_imply_collection_for_next_level} shows that $\mathrm{PRA} + \cI\Sigma_{\rm{n+1}}$ proves all instances of $\cC\Sigma_{\rm{n+1}}$.
+
+	Having proved \textbf{(1)} note that \textbf{(2)} and \textbf{(3)} follow by Lemma \ref{lemma:collection_implies_closedness_under_bounded_quantifiers}.
+\end{proof}
+
+\begin{corollary}\label{corollary:when_axioms_predicate_is_Sigma_n_and_induction_over_Sigma_n_is_allowed_then_provability_is_Sigma_n}
+	Let $\gamma$ be a predicate of formulas and let $\rm{n}$ be a meta-level number. Then the following assertions hold.
+	\begin{itemize}[
+			labelindent=1em,
+			leftmargin=4em,
+			labelwidth=3em,
+			align=left
+		]
+		\item[\emph{[$\mathrm{PRA}$-\textbf{schema}].}] If $\gamma$ is primitive recursive, then $\mathrm{Pr}_{\gamma}(\phi)$ is a $\Sigma_1$-formula.
+		\item[\emph{[$\mathrm{PRA} +  \cI\Sigma_{\rm{n}}$-\textbf{schema}].}] If $\gamma$ is $\Sigma_{\rm{n}}$-formula, then there exists $\Sigma_{\rm{n}}$-formula $\Psi(n)$ such that
+		$$\mathrm{PRA} + \cI\Sigma_{\rm{n}}\vdash \mforall_{\phi}\left(\mathrm{Pr}_{\gamma}(\phi) \mequiv \Psi(\phi)\right)$$
+	\end{itemize}
+\end{corollary}
+\begin{proof}
+	The first assertion follows from Fact \ref{fact:proof_predicates_are_primitive_recursive_if_extralogical_axioms_are_primitive_recursive}.
+
+	We prove the second assertion. Note that
+	$$\mathrm{Proof}_{\gamma}(p) \equiv \mathrm{lh}(p) \mge 0 \mand \mforall_{i \mle \mathrm{lh}(p)}\bigl(\mathrm{Axiom}(p_i) \mor \gamma(p_i) \mor \mexists_{j,k \mle i}\,\mathrm{MP}(p_j,p_k,p_i)\bigr)$$
+	and hence Theorem \ref{theorem:PRA_plus_induction_for_Sigma_n_proves_collection_for_Pi_n} implies that $\mathrm{Proof}_{\gamma}(p)$ is equivalent in $\mathrm{PRA} + \cI\Sigma_{\rm{n}}$ to a $\Sigma_{\rm{n}}$-formula. Thus
+	$$\mathrm{Prf}_{\gamma}(p,\phi) \equiv \mathrm{Form}(\phi) \mand \mathrm{Proof}_{\gamma}(p) \mand p[\mathrm{lh}(p)\dotminus 1] \meq \phi$$
+	is equivalent in $\mathrm{PRA} + \cI\Sigma_{\rm{n}}$ to a $\Sigma_{\rm{n}}$-formula. Hence also $\mathrm{Pr}_{\gamma}(\phi)$ is equivalent in $\mathrm{PRA} + \cI\Sigma_{\rm{n}}$ to a $\Sigma_{\rm{n}}$-formula.
+\end{proof}
+
 \section{Arithmetization of the language primitive recursive arithmetic}\label{section:arithmetization_of_the_language_PRA}
 \noindent
 We formalize $\mathrm{PRA}$ in itself according to the method presented in the previous section. We begin by describing the language $\bd{PRA}$ of primitive recursive arithmetic. We adopt the notational convention that
@@ -1601,10 +1776,6 @@ In this section we prove important result concerning primitive recursive paramet
 	$$\vec{\ol{n}} \meq \ol{n_{\rm{1}}}...\ol{n_{\rm{k}}}$$
 \end{remark}
 
-\begin{definition}
-	Let $\Gamma$ be a collection of formulas of the language of $\mathrm{PRA}$. Suppose that $\Gamma$ contains all axioms of $\mathrm{PRA}$. Then $\Gamma$ is an \textit{extension} of $\mathrm{PRA}$.
-\end{definition}
-
 \begin{theorem}[$\Gamma$-\textbf{schema}]\label{theorem:representability_of_primitive_recursive_equations}
 	Let $\Gamma$ be an extension of $\mathrm{PRA}$ and let $\gamma$ be a predicate on formulas. Suppose that $\Gamma \vdash \gamma(\godel{\Lambda})$ holds for every axiom $\Lambda$ of $\mathrm{PRA}$. Let $F$ be a $\rm{k}$-ary primitive recursive function. There exists a primitive recursive function $D_F$ such that
 	$$\Gamma \vdash \mforall_{\vec{n}}\mforall_m\bigg(F(\vec{n}) \meq m \mra \mathrm{Prf}_{\gamma}\bigg(D_F\big(\vec{\ol{n}}\big), \godel{F}\vec{\ol{n}} = \ol{m}\bigg)\bigg)$$
@@ -1701,12 +1872,6 @@ In this section we prove important result concerning primitive recursive paramet
 	to derive \textbf{(2)}.
 \end{proof}
 
-\begin{definition}
-	Let $\Phi(\vec{n})$ be a formula such that
-	$$\Phi(\vec{n}) \equiv \mexists_{\vec{m}}\,\Theta(\vec{m},\vec{n})$$
-	for some primitive recursive formula $\Theta(\vec{m},\vec{n})$. Then $\Phi(\vec{n})$ is a $\Sigma_1$-formula.
-\end{definition}
-
 \begin{theorem}[\theoremlabels{\textbf{Metatheory}}{$\Sigma_1$-completeness}]\label{theorem:formalized_Sigma_1_completeness}
 	Let $\Gamma$ be a theory extending $\mathrm{PRA}$ and let $\gamma$ be a predicate on formulas. Suppose that $\Gamma \vdash \gamma(\godel{\Lambda})$ for every sentence $\Lambda$ in $\Gamma$. Then
 	$$\Gamma \vdash \Xi \mra \mathrm{Pr}_{\gamma}\bigg(\godel{\Xi}\bigg)$$
@@ -1788,53 +1953,6 @@ In this section we discuss formalization of mathematical theories extending $\ma
 	where $\Phi(\vec{n},m)$ is a $\Sigma_1$-formula of the language $\mathrm{PRA}$. We denote this schema by $\cI\Sigma_1$.
 \end{definition}
 
-\begin{definition}
-	Let $\mathrm{PRA} + \cI\Sigma_1$ be a theory extending $\mathrm{PRA}$ by all instances of $\cI\Sigma_1$.
-\end{definition}
-\noindent
-The following result hold.
-
-\begin{proposition}[\theoremlabels{$\mathrm{PRA} + \cI\Sigma_1$-\textbf{schema}}{collection for primitive recursive formulas}]\label{proposition:PRA_plus_induction_for_Sigma_1_proves_collection_for_primitive_recursive_formulas}
-	Let $\Phi(\vec{n},n,m)$ be a primitive recursive formula. Then
-	$$\mathrm{PRA}+\cI\Sigma_1 \vdash \mforall_{n \mle k}\mexists_{m}\,\Phi(\vec{n},n,m) \mequiv \mexists_l\mforall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)$$
-\end{proposition}
-\begin{proof}
-	Clearly
-	$$\vdash \mexists_l\mforall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m) \mra \mforall_{n \mle k}\mexists_{m}\,\Phi(\vec{n},n,m) $$
-	We prove that
-	$$\mathrm{PRA}+\cI\Sigma_1 \vdash \mforall_{n \mle k}\mexists_{m}\,\Phi(\vec{n},n,m) \mra \mexists_l\mforall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)$$
-	By deduction theorem this is equivalent to
-	$$\mathrm{PRA}+\cI\Sigma_1, \mforall_{n \mle k}\mexists_{m}\,\Phi(\vec{n},n,m)\vdash \mexists_l\mforall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)$$
-	It suffices to prove
-	$$\mathrm{PRA}+\cI\Sigma_1, \mforall_{n \mle k}\mexists_{m}\,\Phi(\vec{n},n,m)\vdash r \mleq k \mra \mexists_l\mforall_{n \mle r}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)$$
-	Note that the formula
-	$$r \mleq k \mra \mexists_l\mforall_{n \mle r}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)$$
-	is a $\Sigma_1$-formula. Since we have $\cI\Sigma_1$ in the premises, we can use induction on $r$. The details are left for the reader.
-\end{proof}
-
-\begin{corollary}\label{remark:when_provability_predicate_is_Sigma_1}
-	Let $\gamma$ be a predicate of formulas. Then the following assertions hold.
-	\begin{itemize}[
-			labelindent=1em,
-			leftmargin=4em,
-			labelwidth=3em,
-			align=left
-		]
-		\item[\emph{[$\mathrm{PRA}$-\textbf{schema}].}] If $\gamma$ is primitive recursive, then $\mathrm{Pr}_{\gamma}(\phi)$ is a $\Sigma_1$-formula.
-		\item[\emph{[$\mathrm{PRA} +  \cI\Sigma_1$-\textbf{schema}].}] If $\gamma$ is $\Sigma_1$-formula, then there exists $\Sigma_1$-formula $\Psi(n)$ such that
-		$$\mathrm{PRA} + \cI\Sigma_1\vdash \mforall_{\phi}\left(\mathrm{Pr}_{\gamma}(\phi) \mequiv \Psi(\phi)\right)$$
-	\end{itemize}
-\end{corollary}
-\begin{proof}
-	The first assertion follows from Fact \ref{fact:proof_predicates_are_primitive_recursive_if_extralogical_axioms_are_primitive_recursive}.
-
-	We prove the second assertion. Note that
-	$$\mathrm{Proof}_{\gamma}(p) \equiv \mathrm{lh}(p) \mge 0 \mand \mforall_{i \mle \mathrm{lh}(p)}\bigl(\mathrm{Axiom}(p_i) \mor \gamma(p_i) \mor \mexists_{j,k \mle i}\,\mathrm{MP}(p_j,p_k,p_i)\bigr)$$
-	and hence by Proposition \ref{proposition:PRA_plus_induction_for_Sigma_1_proves_collection_for_primitive_recursive_formulas} implies that $\mathrm{Proof}_{\gamma}(p)$ is equivalent in $\mathrm{PRA} + \cI\Sigma_1$ to a $\Sigma_1$-formula. Thus
-	$$\mathrm{Prf}_{\gamma}(p,\phi) \equiv \mathrm{Form}(\phi) \mand \mathrm{Proof}_{\gamma}(p) \mand p[\mathrm{lh}(p)\dotminus 1] \meq \phi$$
-	is equivalent in $\mathrm{PRA} + \cI\Sigma_1$ to a $\Sigma_1$-formula. Hence also $\mathrm{Pr}_{\gamma}(\phi)$ is equivalent in $\mathrm{PRA} + \cI\Sigma_1$ to a $\Sigma_1$-formula.
-\end{proof}
-
 \section{Tarski theorem on undefinability of truth}
 \noindent
 In this section we apply fixed point lemma to prove syntactic variant of important result due to Tarski.
@@ -1872,7 +1990,7 @@ G{\"o}del sentences exist according to Theorem \ref{theorem:fixed_point_lemma}.
 		\item $\Gamma$ is an extension of $\mathrm{PRA}$.
 		\item $\Gamma \vdash \gamma\left(\godel{\Phi(\vec{n})}\right)$ for every formula $\Phi(\vec{n})$ in $\Gamma$.
 	\end{enumerate}
-	Let $G_{\gamma}$ be a G{\"o}del sentence for $\gamma$. If $\Gamma$ is consistent, then $\Gamma \nvdash G_{\gamma}$.
+	If $\Gamma$ is consistent, then $\Gamma \nvdash G_{\gamma}$.
 \end{theorem}
 \begin{proof}
 	Since $\Gamma$ contains all axioms of $\mathrm{PRA}$, we infer that
@@ -1966,18 +2084,18 @@ This section is devoted to important meta-theoretic results that justify formali
 	\setlength{\arrayrulewidth}{1.2pt}
 	\scalebox{1.0}{\begin{tabular}{| l | l |}
 			\hline
-			Metatheoretic syntactic predicate                                                                                                                                                      & Its translation as a formula of $\mathrm{PRA}$ \\ \hline
-			\rule{0.25cm}{0.15mm} is a variable                                                                                                                                                    & $\mathrm{Var}(x)$                              \\ \hline
-			\rule{0.25cm}{0.15mm} is a primitive recursive function                                                                                                                                & $\mathrm{PrimFun}(f)$                          \\ \hline
-			\rule{0.25cm}{0.15mm} is a term                                                                                                                                                        & $\mathrm{Term}(t)$                             \\ \hline
-			\rule{0.25cm}{0.15mm} is an equational formula                                                                                                                                         & $\mathrm{Eq}(\phi)$                            \\ \hline
-			\rule{0.25cm}{0.15mm} is a formula                                                                                                                                                     & $\mathrm{Form}(\phi)$                          \\ \hline
-			\rule{0.25cm}{0.15mm} is a proposition axiom                                                                                                                                           & $\mathrm{PAxiom}(\phi)$                        \\ \hline
-			\rule{0.25cm}{0.15mm} is a quantifier axiom                                                                                                                                            & $\mathrm{QAxiom}(\phi)$                        \\ \hline
-			\rule{0.25cm}{0.15mm} is an equality axiom                                                                                                                                             & $\mathrm{EqAxiom}(\phi)$                       \\ \hline
-			\rule{0.25cm}{0.15mm} is a logical axiom                                                                                                                                               & $\mathrm{Axiom}(\phi)$                         \\ \hline
-			$\underset{\scriptsize 3}{\rule{0.25cm}{0.15mm}}$ follows by modus ponens from $\underset{\scriptsize 1}{\rule{0.25cm}{0.15mm}}$ and $\underset{\scriptsize 2}{\rule{0.25cm}{0.15mm}}$ & $\mathrm{MP}(\phi,\psi,\rho)$                  \\ \hline
-			$\underset{\scriptsize 1}{\rule{0.25cm}{0.15mm}}$ is a proof of $\underset{\scriptsize 2}{\rule{0.25cm}{0.15mm}}$ in $\Gamma$                                                          & $\mathrm{Prf}_{\gamma}(p,\psi)$                \\ \hline
+			Metatheoretic syntactic predicate                                                                                                                                                         & Its translation as a formula of $\mathrm{PRA}$ \\ \hline
+			\rule{0.25cm}{0.15mm} is a variable                                                                                                                                                       & $\mathrm{Var}(x)$                              \\ \hline
+			\rule{0.25cm}{0.15mm} is a primitive recursive function                                                                                                                                   & $\mathrm{PrimFun}(f)$                          \\ \hline
+			\rule{0.25cm}{0.15mm} is a term                                                                                                                                                           & $\mathrm{Term}(t)$                             \\ \hline
+			\rule{0.25cm}{0.15mm} is an equational formula                                                                                                                                            & $\mathrm{Eq}(\phi)$                            \\ \hline
+			\rule{0.25cm}{0.15mm} is a formula                                                                                                                                                        & $\mathrm{Form}(\phi)$                          \\ \hline
+			\rule{0.25cm}{0.15mm} is a proposition axiom                                                                                                                                              & $\mathrm{PAxiom}(\phi)$                        \\ \hline
+			\rule{0.25cm}{0.15mm} is a quantifier axiom                                                                                                                                               & $\mathrm{QAxiom}(\phi)$                        \\ \hline
+			\rule{0.25cm}{0.15mm} is an equality axiom                                                                                                                                                & $\mathrm{EqAxiom}(\phi)$                       \\ \hline
+			\rule{0.25cm}{0.15mm} is a logical axiom                                                                                                                                                  & $\mathrm{Axiom}(\phi)$                         \\ \hline
+			$\underset{\scriptstyle 3}{\rule{0.25cm}{0.15mm}}$ follows by modus ponens from $\underset{\scriptstyle 1}{\rule{0.25cm}{0.15mm}}$ and $\underset{\scriptstyle 2}{\rule{0.25cm}{0.15mm}}$ & $\mathrm{MP}(\phi,\psi,\rho)$                  \\ \hline
+			$\underset{\scriptstyle 1}{\rule{0.25cm}{0.15mm}}$ is a proof of $\underset{\scriptstyle 2}{\rule{0.25cm}{0.15mm}}$ in $\Gamma$                                                           & $\mathrm{Prf}_{\gamma}(p,\psi)$                \\ \hline
 		\end{tabular}}
 	\captionof*{table}{Metatheoretic syntactic predicates and their translations into formulas of PRA.}
 	\label{table:translation_from_metatheory_to_formulas_of_PRA}
@@ -2120,7 +2238,7 @@ We first prove the following result.
 \begin{theorem}[\textbf{Metatheory}]\label{theorem:meta_modus_ponens_is_representable}
 	Let $\Gamma$ be an extension of $\mathrm{PRA}$. Then predicate
 	\begin{itemize}
-		\item[] $\underset{\scriptsize 3}{\rule{0.25cm}{0.15mm}}$ follows by modus ponens from $\underset{\scriptsize 1}{\rule{0.25cm}{0.15mm}}$ and $\underset{\scriptsize 2}{\rule{0.25cm}{0.15mm}}$
+		\item[] $\underset{\scriptstyle 3}{\rule{0.25cm}{0.15mm}}$ follows by modus ponens from $\underset{\scriptstyle 1}{\rule{0.25cm}{0.15mm}}$ and $\underset{\scriptstyle 2}{\rule{0.25cm}{0.15mm}}$
 	\end{itemize}
 	is represented by $\mathrm{MP}(\phi,\psi,\rho)$ in $\Gamma$.
 \end{theorem}
@@ -2146,7 +2264,7 @@ We first prove the following result.
 \begin{theorem}[\textbf{Metatheory}]\label{theorem:if_axioms_are_representable_by_predicate_on_formulas_then_proofs_are_representable}
 	Let $\Gamma$ be an extension of $\mathrm{PRA}$ and let $\gamma$ be a predicate on formulas of $\mathrm{PRA}$ that represents $\Gamma$. Then
 	\begin{itemize}
-		\item[]	$\underset{\scriptsize 1}{\rule{0.25cm}{0.15mm}}$ is a proof of $\underset{\scriptsize 2}{\rule{0.25cm}{0.15mm}}$ in $\Gamma$
+		\item[]	$\underset{\scriptstyle 1}{\rule{0.25cm}{0.15mm}}$ is a proof of $\underset{\scriptstyle 2}{\rule{0.25cm}{0.15mm}}$ in $\Gamma$
 	\end{itemize}
 	is represented by $\mathrm{Prf}_{\gamma}(p,\phi)$ in $\Gamma$.
 \end{theorem}
@@ -2192,178 +2310,41 @@ For the proof we need the following result.
 \section{G{\"o}del's first incompleteness theorem and Rosser's trick}
 
 \begin{definition}
-	Let $\Gamma$ be a collection of formulas of the language of $\mathrm{PRA}$.
+	Let $\Gamma$ be an extension of $\mathrm{PRA}$ and let $\rm{n}$ be a positive meta-level number. Suppose that if $\Gamma \vdash \mexists_n\,\Phi(n)$, then there exists meta-level number $\rm{m}$ such that $\Gamma \nvdash \mneg \Phi(\underbrace{\bd{S}...\bd{S}}_{\rm{m}}(0))$ for every $\Sigma_{\rm{n}}$-formula $\Phi(n)$. Then $\Gamma$ is $\rm{n}$-\textit{consistent}.
 \end{definition}
 
-\section{Arithmetical hierarchy}
-
-\begin{definition}
-	We define classes $\Sigma_{\rm{n}},\Pi_{\rm{n}}$ of formulas of the language of $\mathrm{PRA}$ for $\rm{n} \geq \rm{1}$ by induction as follows.
-	\begin{enumerate}[label=\textbf{(\arabic*)}, leftmargin=3.0em]
-		\item The class $\Sigma_{\rm{1}}$ consist of all formulas of the form
-		      $$\mexists_{\vec{m}}\,\Phi(\vec{m},\vec{n})$$
-		      where $\Phi(\vec{m},\vec{n})$ is a primitive recursive formula.
-		\item The class $\Pi_{\rm{1}}$ consist of all formulas of the form
-		      $$\mforall_{\vec{m}}\,\Phi(\vec{m},\vec{n})$$
-		      where $\Phi(\vec{m},\vec{n})$ is a primitive recursive formula.
-		\item The class $\Sigma_{\rm{n+1}}$ for $\rm{n} \geq \rm{1}$ consists of all formulas of the form
-		      $$\mexists_{\vec{m}}\,\Phi(\vec{m},\vec{n})$$
-		      where $\Phi(\vec{m},\vec{n})$ is a $\Pi_{\rm{n}}$-formula.
-		\item The class $\Pi_{\rm{n+1}}$ for $\rm{n} \geq \rm{1}$ consists of all formulas of the form
-		      $$\mforall_{\vec{m}}\,\Phi(\vec{m},\vec{n})$$
-		      where $\Phi(\vec{m},\vec{n})$ is a $\Sigma_{\rm{n}}$-formula.
-	\end{enumerate}
-	The collection of all classes defined above is the \textit{arithmetical hierarchy}.
-\end{definition}
-
-\begin{fact}\label{fact:inclusions_in_arithmetical_hierarchy}
-	Let $\cO$ denote the class of all primitive recursive formulas. Then the diagram
-	\begin{center}
-		\begin{tikzpicture}
-			[on top/.style={preaction={draw=white, line width=5pt, -}}]
-			\matrix (m) [matrix of math nodes, row sep=3em, column sep=7em,text height=1.5ex, text depth=0.25ex]
-			{             & \Sigma_{\rm{1}} & \Sigma_{\rm{2}} & ...                \\
-			          \cO &                                   &                                   &                                        \\
-			              & \Pi_{\rm{1}}    & \Pi_{\rm{2}}    & ... \\} ;
-			\path[->,line width=1.0pt,font=\scriptsize]
-			(m-2-1) edge node[above] {$ $} (m-1-2)
-			(m-2-1) edge node[above] {$ $} (m-3-2)
-			(m-1-2) edge node[below] {$ $} (m-1-3)
-			(m-1-2) edge node[above] {$ $} (m-3-3)
-			(m-3-2) edge[on top] node[below] {$ $} (m-1-3)
-			(m-3-2) edge node[above] {$ $} (m-3-3)
-			(m-1-3) edge node[below] {$ $} (m-1-4)
-			(m-1-3) edge node[below] {$ $} (m-3-4)
-			(m-3-3) edge[on top] node[below] {$ $} (m-1-4)
-			(m-3-3) edge node[below] {$ $} (m-3-4);
-		\end{tikzpicture}
-	\end{center}
-	depicts inclusions between classes in arithmetical hierarchy.
+\begin{fact}\label{fact:n_consistent_collection_is_consistent}
+	Let $\Gamma$ be an extension of $\mathrm{PRA}$ and let $\rm{n}$ be a positive meta-level number. If $\Gamma$ is $\rm{n}$-consistent, then it is consistent.
 \end{fact}
 \begin{proof}
-	Left for the reader as an exercise.
+	Note that $n\meq n$ is $\Sigma_{\rm{1}}$-formula and $\Gamma \vdash \mexists_{\rm{n}}\,n\meq n$. Hence there exists meta-level number $\rm{m}$ such that
+	$$\Gamma \nvdash \underbrace{\bd{S}...\bd{S}}_{\rm{m}}(0) \mneq \underbrace{\bd{S}...\bd{S}}_{\rm{m}}(0)$$
+	Thus $\Gamma$ is consistent.
 \end{proof}
 
-\begin{fact}[\textbf{schema}]\label{fact:Sigma_and_Pi_classes_are_complements}
-	Let $\Phi(\vec{n})$ be a formula of the language of $\mathrm{PRA}$ and let $\rm{n}$ be a meta-level number. Then the following assertions hold.
-	\begin{enumerate}[label=\emph{\textbf{(\arabic*)}}, leftmargin=3.0em]
-		\item If $\Phi(\vec{n})$ is a $\Sigma_{\rm{n}}$-formula, then $\mneg \Phi(\vec{n})$ is logically equivalent to a $\Pi_{\rm{n}}$-formula.
-		\item If $\Phi(\vec{n})$ is a $\Pi_{\rm{n}}$-formula, then $\mneg \Phi(\vec{n})$ is logically equivalent to a $\Sigma_{\rm{n}}$-formula.
-	\end{enumerate}
-\end{fact}
-\begin{proof}
-	The proof goes by induction on $\rm{n}$. The details are left for the reader as an exercise.
-\end{proof}
-
-\begin{definition}
-	Let $\rm{n}$ be a positive meta-level number. The schema
-	$$\mforall_{\vec{n}}\bigg(\big(\Phi(\vec{n},0) \mand \mforall_m\left(\Phi(\vec{n},m) \mra \Phi(\vec{n},\bd{S}(m))\right)\big) \mra \mforall_m\,\Phi(\vec{n},m)\bigg)$$
-	for $\Phi(\vec{n},m)$ in $\Sigma_{\rm{n}}$ is denoted by $\cI\Sigma_{\rm{n}}$.
-\end{definition}
-
-\begin{definition}
-	The schema
-	$$\mforall_{\vec{n}}\bigg(\mforall_{n \mle k}\mexists_{m}\,\Phi(\vec{n},n,m) \mequiv \mexists_l\mforall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)\bigg)$$
-	for primitive recursive $\Phi(\vec{n},n,m)$ is denoted by $\cC\Sigma_1$.
-
-	Let $\rm{n}$ be a positive meta-level number. The schema
-	$$\mforall_{\vec{n}}\bigg(\mforall_{n \mle k}\mexists_{m}\,\Phi(\vec{n},n,m) \mequiv \mexists_l\mforall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)\bigg)$$
-	for $\Phi(\vec{n},n,m)$ in $\Pi_{\rm{n}}$ is denoted by $\cC\Sigma_{\rm{n+1}}$.
-\end{definition}
-
-
-\begin{definition}
-	Let $\rm{n}$ be a meta-level number. Then $\mathrm{PRA} + \cI\Sigma_{\rm{n}}$ is a theory consisting of all axioms of $\mathrm{PRA}$ together with all instances of $\cI\Sigma_{\rm{n}}$.
-\end{definition}
-\noindent
-The following result hold.
-
-\begin{theorem}[\theoremlabels{$\mathrm{PRA} + \cI\Sigma_{\rm{n}}$-\textbf{schema}}{collection principle}]\label{proposition:PRA_plus_induction_for_Sigma_1_proves_collection_for_primitive_recursive_formulas}
-	Let $\rm{n}$ be a positive meta-level number. The following assertions hold.
-	\begin{enumerate}[label=\emph{\textbf{(\arabic*)}}, leftmargin=3.0em]
-		\item $\cC\Sigma_{\rm{n}}$ is provable in $\mathrm{PRA}+\cI\Sigma_{n}$.
-    \item For every formula $\Phi(\vec{n},n)$ in $\Sigma_{\rm{n}}$, there exists a formula $\Psi(\vec{n},k)$ in $\Sigma_{\rm{n}}$ such that
-      $$\mathrm{PRA} + \cI\Sigma_{\rm{n}}\vdash \mforall_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n},k)$$
-    \item  For every formula $\Phi(\vec{n},n)$ in $\Pi_{\rm{n}}$, there exists a formula $\Psi(\vec{n},k)$ in $\Pi_{\rm{n}}$ such that
-      $$\mathrm{PRA} + \cI\Sigma_{\rm{n}}\vdash \mexists_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n},k)$$
-	\end{enumerate}
+\begin{theorem}[\theoremlabels{\textbf{Metatheory}}{first incompleteness theorem}]\label{theorem:first_incompleteness_theorem}
+	Let $\rm{n}$ be a positive meta-level number. Let $\Gamma$ be an extension of $\mathrm{PRA} + \cI\Sigma_{\rm{n}}$ and let $\gamma$ be a predicate of formulas that represents $\Gamma$. If $\Gamma$ is $\rm{n}$-consistent and $\gamma$ is $\Gamma$-equivalent to $\Sigma_{\rm{n}}$-formula, then
+	$$\Gamma \nvdash G_{\gamma},\Gamma \nvdash \mneg G_{\gamma}$$
 \end{theorem}
-\noindent
-The proof depends on two lemmas.
-
-\begin{lemma}[$\Gamma$-\textbf{schema}]\label{lemma:collection_implies_closedness_under_bounded_quantifiers}
-	Let $\rm{n}$ be a meta-level number. Suppose that $\Gamma$ is a collection of formulas of $\mathrm{PRA}$ that proves all instances of $\cC\Sigma_{\rm{n}}$. Then the following assertions hold.
-	\begin{enumerate}[label=\emph{\textbf{(\arabic*)}}, leftmargin=3.0em]
-    \item For every formula $\Phi(\vec{n},n)$ in $\Sigma_{\rm{n}}$ there exists a formula $\Psi(\vec{n},k)$ in $\Sigma_{\rm{n}}$ such that
-      $$\Gamma \vdash \mforall_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n},k)$$
-    \item  For every formula $\Phi(\vec{n},n)$ in $\Pi_{\rm{n}}$ there exists a formula $\Psi(\vec{n},k)$ in $\Pi_{\rm{n}}$ such that
-      $$\Gamma \vdash \mexists_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n},k)$$
-	\end{enumerate}
-\end{lemma}
-\begin{proof}[Proof of the lemma]
-	The assertion \textbf{(1)} follows immediately from $\cC\Sigma_{\rm{n}}$. The details are left for the reader as an exercise.
-
-	Let $\Phi(\vec{n},n)$ be a $\Pi_{\rm{n}}$-formula. Then formulas
-	$$\mneg \mexists_{n \mle k}\,\Phi(\vec{n},n),\,\mforall_{n \mle k}\left(\mneg \Phi(\vec{n},n)\right)$$
-  are logically equivalent. By Fact \ref{fact:Sigma_and_Pi_classes_are_complements} it follows that $\mneg \Phi(\vec{n},n)$ is logically equivalent to $\Sigma_{\rm{n}}$-formula. Combining it with \textbf{(1)} the formula $\mneg \mexists_{n \mle k}\,\Phi(\vec{n},n)$ is $\Gamma$-equivalent to $\Theta(\vec{n},k)$, where $\Theta(\vec{n},k)$ is a $\Sigma_{\rm{n}}$-formula. Again invoking Fact \ref{fact:Sigma_and_Pi_classes_are_complements} we infer that $\mneg \Theta(\vec{n},k)$ is logically equivalent to some $\Pi_{\rm{n}}$-formula $\Psi(\vec{n},k)$. Thus $\mexists_{n \mle k}\,\Phi(\vec{n},n)$ is $\Gamma$-equivalent to $\Pi_{\rm{n}}$-formula $\Psi(\vec{n},k)$.
-\end{proof}
-
-\begin{lemma}[$\Gamma$-\textbf{schema}]\label{lemma:closure_of_Pi_under_bounded_plus_induction_for_sigma_imply_collection_for_next_level}
-  Let $\rm{n}$ be a meta-level number. We adopt the convention that $\Pi_{\rm{0}}$ is the class of all primtive recursive formulas. Suppose that $\Gamma$ is a theory extending $\mathrm{PRA}$ such that the following assertions hold.
-	\begin{enumerate}[label=\emph{\textbf{(\arabic*)}}, leftmargin=3.0em]
-    \item For every formula $\Phi(\vec{n},n)$ in $\Pi_{\rm{n}}$ there exists a formula $\Psi(\vec{n},k)$ in $\Pi_{\rm{n}}$ such that
-      $$\Gamma \vdash \mexists_{n \mle k}\,\Phi(\vec{n},n) \mequiv \Psi(\vec{n},k)$$
-    \item $\Gamma$ proves all instances of $\cI\Sigma_{\rm{n+1}}$.
-	\end{enumerate}
-  Then $\Gamma$ proves all instances of $\cC\Sigma_{\rm{n+1}}$.
-\end{lemma}
-\begin{proof}[Proof of the lemma]
-  Pick a $\Pi_{\rm{n}}$-formula $\Phi(\vec{n},n,m)$. According to \textbf{(1)} there exists a $\Pi_{\rm{n}}$-formula $\Psi(\vec{n},m,l)$ such that
-  $$\Gamma \vdash \mexists_{m \mle l}\,\Phi(\vec{n},n,m) \mequiv \Psi(\vec{n},n,l)$$
-  Thus formula $\forall_{n \mle r}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)$ is $\Gamma$-equivalent to $\Sigma_{\rm{n+1}}$-formula. Hence
-  $$r \mleq k \mra \exists_{l}\forall_{n \mle r}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)$$
-  is $\Gamma$-equivalent to $\Sigma_{\rm{n + 1}}$-formula. Combining this with \textbf{(2)} we infer that we can apply induction schema with respect to $r$ to prove that 
-  $$\Gamma, \forall_{n \mle k}\exists_m\,\Phi(\vec{n},n,m) \vdash \mforall_r\bigg(r \mleq k \mra \exists_{l}\forall_{n \mle r}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)\bigg)$$
-  We left the details of this step to the reader. Hence by universal instantiation and deduction theorem
-  $$\Gamma \vdash \forall_{n \mle k}\exists_m\,\Phi(\vec{n},n,m) \mra \exists_{l}\forall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)$$
-  On the other hand
-  $$\exists_{l}\forall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m) \mra \forall_{n \mle k}\exists_m\,\Phi(\vec{n},n,m)$$
-  follows from logical axioms alone. Thus
-  $$\Gamma \vdash \mforall_{\vec{n}}\bigg(\mforall_{n \mle k}\mexists_{m}\,\Phi(\vec{n},n,m) \mequiv \mexists_l\mforall_{n \mle k}\mexists_{m \mle l}\,\Phi(\vec{n},n,m)\bigg)$$
-  by universal generalization.
-\end{proof}
-
 \begin{proof}
-  We prove \textbf{(1)}. We adopt the convention that $\Pi_{\rm{0}}$ is the class of all primtive recursive formulas. The proof goes by meta-level induction. Since $\Pi_{\rm{0}}$ is closed under bounded existential quantifiers, Lemma \ref{lemma:closure_of_Pi_under_bounded_plus_induction_for_sigma_imply_collection_for_next_level} implies that $\mathrm{PRA} + \cI\Sigma_{\rm{1}}$ proves all instances of $\cC\Sigma_{\rm{1}}$. Next fix a positive meta-level number $\rm{n}$ and assume that $\mathrm{PRA} + \cI\Sigma_{\rm{n}}$ proves all instances of $\cC\Sigma_{\rm{n}}$. Since $\mathrm{PRA} + \cI\Sigma_{\rm{n+1}}$ contains $\mathrm{PRA} + \cI\Sigma_{\rm{n}}$, we infer that also $\mathrm{PRA} + \cI\Sigma_{\rm{n+1}}$ proves all instances of $\cC\Sigma_{\rm{n}}$. By Lemma \ref{lemma:collection_implies_closedness_under_bounded_quantifiers} we derive that the closure of $\Pi_{\rm{n}}$ under $\mathrm{PRA} + \cI\Sigma_{\rm{n+1}}$-equivalence is closed under bounded existential quantifiers. Next Lemma \ref{lemma:closure_of_Pi_under_bounded_plus_induction_for_sigma_imply_collection_for_next_level} shows that $\mathrm{PRA} + \cI\Sigma_{\rm{n+1}}$ proves all instances of $\cC\Sigma_{\rm{n+1}}$.
+	The fact that $\Gamma \nvdash G_{\gamma}$ follows from Theorem \ref{theorem:unprovability_of_Godel_sentence} and Fact \ref{fact:n_consistent_collection_is_consistent}.
 
-  Having proved \textbf{(1)} note that \textbf{(2)} and \textbf{(3)} follow by Lemma \ref{lemma:collection_implies_closedness_under_bounded_quantifiers}.
+	Suppose that $\Gamma \vdash \mneg G_{\gamma}$. Hence $\Gamma \vdash \mexists_p\,\mathrm{Prf}_{\gamma}(p,\godel{G_{\gamma}})$. Since $\mathrm{Prf}_{\gamma}(p,\godel{G_{\gamma}})$ is $\Gamma$-equivalent to $\Sigma_{\rm{n}}$-formula by Corollary \ref{corollary:when_axioms_predicate_is_Sigma_n_and_induction_over_Sigma_n_is_allowed_then_provability_is_Sigma_n}, we derive by $\rm{n}$-consistency of $\Gamma$ that there exists meta-level number $\rm{p}$ such that
+	$$\Gamma \nvdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\godel{G_{\gamma}})$$
+	Next Theorem \ref{theorem:if_axioms_are_representable_by_predicate_on_formulas_then_proofs_are_representable} implies that there exists a proof
+	$$D_{\rm{1}},...,D_{\rm{m}}$$
+	of $G_{\gamma}$ in $\Gamma$ such that $\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0) \meq \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}}$. Thus $\Gamma \vdash G_{\gamma}$. This is contradiction. Therefore, $\Gamma \nvdash \mneg G_{\gamma}$.
 \end{proof}
 
-\begin{corollary}\label{remark:when_provability_predicate_is_Sigma_1}
-	Let $\gamma$ be a predicate of formulas. Then the following assertions hold.
-	\begin{itemize}[
-			labelindent=1em,
-			leftmargin=4em,
-			labelwidth=3em,
-			align=left
-		]
-		\item[\emph{[$\mathrm{PRA}$-\textbf{schema}].}] If $\gamma$ is primitive recursive, then $\mathrm{Pr}_{\gamma}(\phi)$ is a $\Sigma_1$-formula.
-		\item[\emph{[$\mathrm{PRA} +  \cI\Sigma_1$-\textbf{schema}].}] If $\gamma$ is $\Sigma_1$-formula, then there exists $\Sigma_1$-formula $\Psi(n)$ such that
-		$$\mathrm{PRA} + \cI\Sigma_1\vdash \mforall_{\phi}\left(\mathrm{Pr}_{\gamma}(\phi) \mequiv \Psi(\phi)\right)$$
-	\end{itemize}
+\begin{definition}
+	Let $\Gamma$ be an extension of $\mathrm{PRA}$ that is $\rm{n}$-consistent for all meta-level positive numbers $\rm{n}$. Then $\Gamma$ is $\omega$-\textit{consistent}.
+\end{definition}
+
+\begin{corollary}[\theoremlabels{\textbf{Metatheory}}{G{\"o}del's variant of first incompleteness theorem}]
+	Let $\Gamma$ be an extension of $\mathrm{PRA} + \cI\Sigma_{\rm{n}}$ and let $\gamma$ be a predicate of formulas that represents $\Gamma$. If $\Gamma$ is $\rm{n}$-consistent and $\gamma$ is $\Gamma$-equivalent to $\Sigma_{\rm{n}}$-formula, then
+	$$\Gamma \nvdash G_{\gamma},\Gamma \nvdash \mneg G_{\gamma}$$
+
 \end{corollary}
-\begin{proof}
-	The first assertion follows from Fact \ref{fact:proof_predicates_are_primitive_recursive_if_extralogical_axioms_are_primitive_recursive}.
-
-	We prove the second assertion. Note that
-	$$\mathrm{Proof}_{\gamma}(p) \equiv \mathrm{lh}(p) \mge 0 \mand \mforall_{i \mle \mathrm{lh}(p)}\bigl(\mathrm{Axiom}(p_i) \mor \gamma(p_i) \mor \mexists_{j,k \mle i}\,\mathrm{MP}(p_j,p_k,p_i)\bigr)$$
-	and hence by Proposition \ref{proposition:PRA_plus_induction_for_Sigma_1_proves_collection_for_primitive_recursive_formulas} implies that $\mathrm{Proof}_{\gamma}(p)$ is equivalent in $\mathrm{PRA} + \cI\Sigma_1$ to a $\Sigma_1$-formula. Thus
-	$$\mathrm{Prf}_{\gamma}(p,\phi) \equiv \mathrm{Form}(\phi) \mand \mathrm{Proof}_{\gamma}(p) \mand p[\mathrm{lh}(p)\dotminus 1] \meq \phi$$
-	is equivalent in $\mathrm{PRA} + \cI\Sigma_1$ to a $\Sigma_1$-formula. Hence also $\mathrm{Pr}_{\gamma}(\phi)$ is equivalent in $\mathrm{PRA} + \cI\Sigma_1$ to a $\Sigma_1$-formula.
-\end{proof}
-
-
-
 
 \small
 \bibliographystyle{apalike}
