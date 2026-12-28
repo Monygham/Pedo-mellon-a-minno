@@ -2322,7 +2322,7 @@ For the proof we need the following result.
 	Thus $\Gamma$ is consistent.
 \end{proof}
 
-\begin{theorem}[\theoremlabels{\textbf{Metatheory}}{first incompleteness theorem}]\label{theorem:first_incompleteness_theorem}
+\begin{theorem}[\theoremlabels{\textbf{Metatheory}}{$\rm{n}$-consistency variant of first incompleteness theorem}]\label{theorem:first_incompleteness_theorem}
 	Let $\rm{n}$ be a positive meta-level number. Let $\Gamma$ be an extension of $\mathrm{PRA} + \cI\Sigma_{\rm{n}}$ and let $\gamma$ be a predicate of formulas that represents $\Gamma$. If $\Gamma$ is $\rm{n}$-consistent and $\gamma$ is $\Gamma$-equivalent to $\Sigma_{\rm{n}}$-formula, then
 	$$\Gamma \nvdash G_{\gamma},\Gamma \nvdash \mneg G_{\gamma}$$
 \end{theorem}
@@ -2340,11 +2340,19 @@ For the proof we need the following result.
 	Let $\Gamma$ be an extension of $\mathrm{PRA}$ that is $\rm{n}$-consistent for all meta-level positive numbers $\rm{n}$. Then $\Gamma$ is $\omega$-\textit{consistent}.
 \end{definition}
 
-\begin{corollary}[\theoremlabels{\textbf{Metatheory}}{G{\"o}del's variant of first incompleteness theorem}]
-	Let $\Gamma$ be an extension of $\mathrm{PRA} + \cI\Sigma_{\rm{n}}$ and let $\gamma$ be a predicate of formulas that represents $\Gamma$. If $\Gamma$ is $\rm{n}$-consistent and $\gamma$ is $\Gamma$-equivalent to $\Sigma_{\rm{n}}$-formula, then
+\begin{theorem}[\theoremlabels{\textbf{Metatheory}}{$\omega$-consistency variant of first incompleteness theorem}]
+	Let $\Gamma$ be an extension of $\mathrm{PRA}$ and let $\gamma$ be a predicate of formulas that represents $\Gamma$. If $\Gamma$ is $\omega$-consistent, then
 	$$\Gamma \nvdash G_{\gamma},\Gamma \nvdash \mneg G_{\gamma}$$
+\end{theorem}
+\begin{proof}
+	The fact that $\Gamma \nvdash G_{\gamma}$ follows from Theorem \ref{theorem:unprovability_of_Godel_sentence} and Fact \ref{fact:n_consistent_collection_is_consistent}.
 
-\end{corollary}
+  Suppose that $\Gamma \vdash \mneg G_{\gamma}$. Hence $\Gamma \vdash \mexists_p\,\mathrm{Prf}_{\gamma}(p,\godel{G_{\gamma}})$. Since $\mathrm{Prf}_{\gamma}(p,\godel{G_{\gamma}})$ is logically equivalent to $\Sigma_{\rm{n}}$-formula for some sufficiently large meta-level number $\rm{n}$, we derive by $\omega$-consistency of $\Gamma$ that there exists meta-level number $\rm{p}$ such that
+	$$\Gamma \nvdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\godel{G_{\gamma}})$$
+	Next Theorem \ref{theorem:if_axioms_are_representable_by_predicate_on_formulas_then_proofs_are_representable} implies that there exists a proof
+	$$D_{\rm{1}},...,D_{\rm{m}}$$
+	of $G_{\gamma}$ in $\Gamma$ such that $\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0) \meq \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}}$. Thus $\Gamma \vdash G_{\gamma}$. This is contradiction. Therefore, $\Gamma \nvdash \mneg G_{\gamma}$.
+\end{proof}
 
 \small
 \bibliographystyle{apalike}
