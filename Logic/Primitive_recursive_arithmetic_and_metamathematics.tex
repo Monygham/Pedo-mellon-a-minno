@@ -2354,6 +2354,76 @@ For the proof we need the following result.
 	of $G_{\gamma}$ in $\Gamma$ such that $\Gamma \vdash \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0) \meq \godel{D_{\rm{1}}}...\godel{D_{\rm{m}}}$. Thus $\Gamma \vdash G_{\gamma}$. This is contradiction. Therefore, $\Gamma \nvdash \mneg G_{\gamma}$.
 \end{proof}
 
+\begin{definition}
+	Let $\gamma$ be a predicate of formulas. Then a formula
+  $$\mathrm{RPr}_{\gamma}(\phi) \equiv \mexists_p\left(\mathrm{Prf}_{\gamma}(p,\phi) \mand \mforall_{q \mle p}\left(\mneg \mathrm{Prf}_{\gamma}(q,\neg \phi)\right)\right)$$
+  is the \textit{Rosser provability predicate} and a sentence $R_{\gamma}$ such that
+	$$\mathrm{PRA} \vdash R_{\gamma} \mequiv \mneg \mathrm{RPr}_{\gamma}(\godel{R_{\gamma}})$$
+	is the \textit{Rosser sentence} for $\gamma$.
+\end{definition}
+
+\begin{theorem}[\theoremlabels{\textbf{Metatheory}}{Rosser's incompleteness theorem}]
+	Let $\Gamma$ be an extension of $\mathrm{PRA}$ and let $\gamma$ be a predicate of formulas that represents $\Gamma$. If $\Gamma$ is consistent, then
+	$$\Gamma \nvdash R_{\gamma},\Gamma \nvdash \mneg R_{\gamma}$$
+\end{theorem}
+\begin{proof}
+  First suppose that $\Gamma$ is consistent and $\Gamma \vdash R_{\gamma}$. Theorem \ref{theorem:if_axioms_are_representable_by_predicate_on_formulas_then_proofs_are_representable} implies that there exists meta-level number $\rm{p}$ such that 
+  $$\Gamma \vdash \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0),\godel{R_{\gamma}})$$
+  Now suppose that $q \mle \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0)$. Then according to Proposition \ref{proposition:PRA_intial_fragment_consists_of_meta_level_numerals} there exists meta-level number $\rm{q} \mle \rm{p}$ such that $\Gamma \vdash q \meq \underbrace{\bd{S}...\bd{S}}_{\rm{q}}(0)$. By Theorem \ref{theorem:if_axioms_are_representable_by_predicate_on_formulas_then_proofs_are_representable} and consistency of $\Gamma$, we infer that
+  $$\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{q}}(0),\neg \godel{R_{\gamma}})$$
+  and thus also
+  $$\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(q,\neg \godel{R_{\gamma}})$$
+  This shows that
+  $$\Gamma \vdash \mathrm{RPr}_{\gamma}(\godel{R_{\gamma}})$$
+  Hence $\Gamma \vdash \mneg R_{\gamma}$ and $\Gamma$ is inconsistent. This contradiction proves that $\Gamma \nvdash R_{\gamma}$.
+
+  Next assume that $\Gamma \vdash \mneg R_{\gamma}$. Then there exists meta-level number $\rm{q}$ such that
+  $$\Gamma \vdash \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{q}}(0),\neg \godel{R_{\gamma}})$$
+  Suppose that $p \mleq \underbrace{\bd{S}...\bd{S}}_{\rm{q}}(0)$. Then according to Proposition \ref{proposition:PRA_intial_fragment_consists_of_meta_level_numerals} there exists meta-level number $\rm{p} \mleq \rm{q}$ such that $\Gamma \vdash p \meq \underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0)$. By Theorem \ref{theorem:if_axioms_are_representable_by_predicate_on_formulas_then_proofs_are_representable} and consistency of $\Gamma$, we infer that
+  $$\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(\underbrace{\bd{S}...\bd{S}}_{\rm{p}}(0), \godel{R_{\gamma}})$$
+  and thus also
+  $$\Gamma \vdash \mneg \mathrm{Prf}_{\gamma}(p,\godel{R_{\gamma}})$$
+  It follows that
+  $$\Gamma \vdash \mforall_p\left(\left(\mneg \mathrm{Prf}_{\gamma}(p,\godel{R_{\gamma}})\right) \mor \mexists_{q \mle p}\,\mathrm{Prf}_{\gamma}(q,\neg \godel{R_{\gamma}})\right)$$
+  Thus
+  $$\Gamma \vdash \mneg \mathrm{RPr}_{\gamma}(\godel{R_{\gamma}})$$
+  Hence $\Gamma \vdash R_{\gamma}$ and $\Gamma$ is inconsistent. This contradiction proves that $\Gamma \nvdash \mneg R_{\gamma}$.
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 \small
 \bibliographystyle{apalike}
 \bibliography{../zzz}
