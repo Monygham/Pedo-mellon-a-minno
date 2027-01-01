@@ -48,10 +48,10 @@ We operate within classical deductive system introduced in \cite{Systems_of_firs
 	      we may add a fresh constant symbol $c$ to $\cL$ and extend $\Gamma$ by adding $\Phi(\vec{n},c)$.
 \end{enumerate}
 \noindent
-In the next section we introduce system $\mathrm{PRA}$ of primitive recursive arithmetic, but we want to inform the reader about important convention that we adopt.
+We also adopt the following important convention. Let $\Gamma$ be a collection of formulas in the first-order language of primitive recursive arithmetic that we will introduce in the next section.
 \begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=3.0em]
-	\item Results labeled by $\mathrm{PRA}$ denote a statement derivable in $\mathrm{PRA}$ and the accompanying proof is intended to be in $\mathrm{PRA}$.
-	\item Results labeled by $\mathrm{PRA}$-\textbf{schema} denote a schema of statements derivable in $\mathrm{PRA}$ and the accompanying proof is intended to be an effective procedure that takes meta-theoretic data as inputs and produces a derivation in $\mathrm{PRA}$.
+	\item Results labeled by $\Gamma$ denote statements derivable from $\Gamma$ and the accompanying proofs are intended to be in $\Gamma$.
+	\item Results labeled by $\Gamma$-\textbf{schema} denote schemas of statements derivable in $\Gamma$ and the accompanying proofs are intended to be an effective procedure that takes meta-theoretic data as inputs and produce derivations in $\Gamma$.
 	\item Results labeled by $\textbf{Metatheory}$ are meta-theoretic.
 \end{enumerate}
 
@@ -1025,7 +1025,7 @@ In this section we formalize finite sequences in $\mathrm{PRA}$ and prove import
 
 \begin{definition}
 	$$n_{\mid i} = \begin{cases}
-			n_0...n_{i\dotminus 1} & \mbox{ if }1 \mleq i \mle \mathrm{lh}(n)       \\
+			n_0...n_{i\dotminus 1} & \mbox{ if }1 \mleq i \mleq \mathrm{lh}(n)       \\
 			1                      & \mbox{ if }\mathrm{Seq}(n)\mbox{ and }i \meq 0 \\
 			0                      & \mbox{ otherwise }
 		\end{cases}$$
